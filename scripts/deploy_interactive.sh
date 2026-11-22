@@ -222,10 +222,17 @@ OG_IMAGE_FILE="og/og-${CUSTOMER}.png"
 [ -f "$SPLASH_CONFIG" ]  || error "Splash config not found: $SPLASH_CONFIG"
 [ -f "web/$OG_IMAGE_FILE" ] || error "OG image not found: web/$OG_IMAGE_FILE"
 
-# LIFF_ID ว่าง/placeholder → LiffService เข้า mock mode (ข้าม LINE login) ห้าม deploy
+# LIFF_ID ว่าง/placeholder → LiffService เข้า mock mode (ข้าม LINE login)
+# อนุญาตให้ deploy ได้ (เช่น LINE OA ยังไม่พร้อม ให้แอดมินเข้าผ่าน web-admin ?token=...)
+# แต่เตือนชัด ๆ เพราะคนที่เปิด URL ตรง ๆ จะเข้าเป็น mock user (LIFF_DEV_USER)
 LIFF_ID_VALUE=$(grep -E '^LIFF_ID=' "$ENV_FILE" | head -1 | cut -d'=' -f2- | sed 's/[[:space:]]*#.*$//' | tr -d '[:space:]')
+LIFF_MISSING=""
 if [[ -z "$LIFF_ID_VALUE" || "$LIFF_ID_VALUE" == "YOUR_LIFF_ID_HERE" ]]; then
-  error "LIFF_ID is empty or placeholder in $ENV_FILE — create the LIFF app first"
+  LIFF_MISSING="1"
+  echo ""
+  warn "LIFF_ID is empty or placeholder in $ENV_FILE"
+  warn "แอปจะทำงานใน mock mode: ไม่มี LINE login — ใช้ได้เฉพาะเข้าจาก web-admin (?token=...)"
+  warn "ใครเปิด URL ตรง ๆ จะเข้าเป็น mock user 'LIFF_DEV_USER' — ใส่ LIFF_ID แล้ว deploy ใหม่เมื่อ LINE OA พร้อม"
 fi
 
 # ─── Step 3: confirm ──────────────────────────────────────────────────────────
@@ -242,6 +249,8 @@ fi
 if [[ "$DEPLOY_CHANNEL" == "preview" ]]; then
   printf "  %-18s ${BOLD}%s${RESET}\n" "LIFF override:" "2007700198-vhYX2Xrj"
   printf "  %-18s ${BOLD}%s${RESET}\n" "Test UI mode:"  "enabled"
+elif [[ -n "$LIFF_MISSING" ]]; then
+  printf "  %-18s ${YELLOW}${BOLD}%s${RESET}\n" "LIFF:" "⚠ ไม่มี LIFF_ID — mock mode (เข้าผ่าน web-admin เท่านั้น)"
 fi
 echo ""
 
