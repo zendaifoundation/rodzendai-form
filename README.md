@@ -112,6 +112,15 @@ fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.en
 fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_makhamkhu && firebase deploy --only hosting:rodzendai-form-tessaban-makhamkhu
 ```
 
+```bash ไร่ขิง นครปฐม
+#sandbox
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.sandbox_tessaban_raikhing && firebase deploy --only hosting:rodzendai-form-tessaban-raikhing-sandbox
+#staging
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.staging_tessaban_raikhing && firebase deploy --only hosting:rodzendai-form-tessaban-raikhing-staging
+#production
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_raikhing && firebase deploy --only hosting:rodzendai-form-tessaban-raikhing
+```
+
 ## Customer Configurations
 
 ตารางสรุป customer code และพื้นที่ที่อนุญาต (ตั้งใน `.env_*` แต่ละไฟล์):
@@ -126,6 +135,7 @@ fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.en
 | กาญจนบุรี | `kanchanaburi` |
 | อบจ.ปทุมธานี | `pathumthani` |
 | มะขามคู่ (ระยอง) | `tessaban_makhamkhu` |
+| ไร่ขิง (นครปฐม) | `tessaban_raikhing` |
 
 ### การเช็คพื้นที่ให้บริการ (ALLOWED_*)
 
@@ -329,6 +339,7 @@ This project is private and confidential.
 | กาญจนบุรี | `kanchanaburi` |
 | อบจ.ปทุมธานี | `pathumthani` |
 | มะขามคู่ (ระยอง) | `tessaban_makhamkhu` |
+| ไร่ขิง (นครปฐม) | `tessaban_raikhing` |
 
 
 
@@ -357,6 +368,9 @@ dart run flutter_native_splash:create --path=flutter_native_splash_pathumthani.y
 
 # มะขามคู่ ระยอง
 dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_makhamkhu.yaml
+
+# ไร่ขิง นครปฐม
+dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_raikhing.yaml
 
 # default (ไม่มี partner)
 dart run flutter_native_splash:create

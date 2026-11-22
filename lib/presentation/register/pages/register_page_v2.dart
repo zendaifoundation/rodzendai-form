@@ -208,6 +208,7 @@ class _RegisterPageV2State extends State<RegisterPageV2> {
       'kanchanaburi',
       'pathumthani',
       'tessaban_makhamkhu',
+      'tessaban_raikhing',
     };
     if (projectOnlyCustomers.contains(EnvHelper.customerCode)) {
       return projectText;

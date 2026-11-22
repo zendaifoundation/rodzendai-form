@@ -55,7 +55,8 @@ pick_option "Which customer?" \
   "tessaban_saensuk" \
   "kanchanaburi" \
   "pathumthani" \
-  "tessaban_makhamkhu"
+  "tessaban_makhamkhu" \
+  "tessaban_raikhing"
 CUSTOMER="$PICKED"
 
 # ─── Step 2b: choose deploy channel (production only) ─────────────────────────
@@ -111,6 +112,11 @@ case "${ENV_TIER}:${CUSTOMER}" in
     SPLASH_CONFIG="flutter_native_splash_tessaban_makhamkhu.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-makhamkhu"
     ;;
+  production:tessaban_raikhing)
+    ENV_FILE=".env_tessaban_raikhing"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-raikhing"
+    ;;
   # ── staging ─────────────────────────────────────────────────────────────────
   staging:bangkok)
     ENV_FILE=".env.staging"
@@ -152,6 +158,11 @@ case "${ENV_TIER}:${CUSTOMER}" in
     SPLASH_CONFIG="flutter_native_splash_tessaban_makhamkhu.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-makhamkhu-staging"
     ;;
+  staging:tessaban_raikhing)
+    ENV_FILE=".env.staging_tessaban_raikhing"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-raikhing-staging"
+    ;;
   # ── sandbox ─────────────────────────────────────────────────────────────────
   sandbox:bangkok)
     ENV_FILE=".env.sandbox"
@@ -192,6 +203,11 @@ case "${ENV_TIER}:${CUSTOMER}" in
     ENV_FILE=".env.sandbox_tessaban_makhamkhu"
     SPLASH_CONFIG="flutter_native_splash_tessaban_makhamkhu.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-makhamkhu-sandbox"
+    ;;
+  sandbox:tessaban_raikhing)
+    ENV_FILE=".env.sandbox_tessaban_raikhing"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-raikhing-sandbox"
     ;;
   *)
     error "Unhandled combination: ${ENV_TIER}:${CUSTOMER}"

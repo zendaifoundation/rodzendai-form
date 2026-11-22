@@ -36,6 +36,9 @@ RESET := \033[0m
 #  tessaban_makhamkhu .env_tessaban_makhamkhu              rodzendai-form-tessaban-makhamkhu
 #  tessaban_makhamkhu .env.staging_tessaban_makhamkhu      rodzendai-form-tessaban-makhamkhu-staging
 #  tessaban_makhamkhu .env.sandbox_tessaban_makhamkhu      rodzendai-form-tessaban-makhamkhu-sandbox
+#  tessaban_raikhing  .env_tessaban_raikhing               rodzendai-form-tessaban-raikhing
+#  tessaban_raikhing  .env.staging_tessaban_raikhing       rodzendai-form-tessaban-raikhing-staging
+#  tessaban_raikhing  .env.sandbox_tessaban_raikhing       rodzendai-form-tessaban-raikhing-sandbox
 
 help:
 	@echo ""

@@ -214,6 +214,7 @@ class HomePage extends StatelessWidget {
       'pathumthani': 'assets/images/img_partner_x_pathumthani.png',
       'tessaban_makhamkhu':
           'assets/images/img_partner_x_tessaban_makhamkhu.png',
+      'tessaban_raikhing': 'assets/images/img_partner_x_tessaban_raikhing.png',
     };
 
     final partnerLogo = partnerLogos[customerCode];
@@ -273,7 +274,8 @@ class HomePage extends StatelessWidget {
     } else if (customerCode == 'tessaban_angsila') {
       return '🚙 รถบริการสาธารณะ จองล่วงหน้า 3 วันทำการ (24 ชม.)\n🚑 รถพยาบาล จองล่วงหน้า 7 วันทำการ\n\nให้บริการเฉพาะผู้สูงอายุ คนพิการ และผู้มีความลำบากในการเดินทาง';
     } else if (customerCode == 'kanchanaburi' ||
-        customerCode == 'tessaban_makhamkhu') {
+        customerCode == 'tessaban_makhamkhu' ||
+        customerCode == 'tessaban_raikhing') {
       return '🚙 รถบริการสาธารณะ จองล่วงหน้า 3 วันทำการ (24 ชม.)\n🚑 รถพยาบาล จองล่วงหน้า 7 วันทำการ\n\nให้บริการเฉพาะผู้สูงอายุ คนพิการ และผู้มีความลำบากในการเดินทาง';
     } else if (customerCode == 'pathumthani') {
       return '🚙 รถบริการสาธารณะ จองล่วงหน้า 1-3 วันทำการ (24 ชม.)\n🚑 รถพยาบาล จองล่วงหน้า 7 วันทำการ\n\nให้บริการเฉพาะผู้สูงอายุ คนพิการ และผู้มีความลำบากในการเดินทาง';
