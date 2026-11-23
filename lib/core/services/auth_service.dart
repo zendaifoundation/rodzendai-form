@@ -126,8 +126,15 @@ class AuthService extends ChangeNotifier {
         _tokenExpiration = tokenExpiration;
         _loginSource = loginSource;
 
-        // เช็คว่า token หมดอายุหรือยัง
-        if (loginType == 'external' && isTokenExpired()) {
+        // session ของ mock user ค้างจาก build ที่ไม่มี LIFF_ID → ทิ้ง ให้ login LINE ใหม่
+        if (_profile?.userId == LiffService.mockUserId &&
+            !LiffService.isMockMode) {
+          log('🧹 AuthService: Discarding stale mock profile from storage');
+          _isAuthenticated = false;
+          _profile = null;
+          await _clearStorage();
+        } else if (loginType == 'external' && isTokenExpired()) {
+          // เช็คว่า token หมดอายุหรือยัง
           log('⏰ [External Token] Token expired, clearing session');
           _isAuthenticated = false;
           _profile = null;

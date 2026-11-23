@@ -24,6 +24,9 @@ class LiffService {
   static LiffProfile? _profile;
   static LiffProfile? _mockProfile;
 
+  /// userId ของ mock profile — ใช้ตรวจ session ค้างจาก build ที่เคยรันใน mock mode
+  static const String mockUserId = 'LIFF_DEV_USER';
+
   static bool get _isMockMode =>
       _isDevelopment || _liffId.isEmpty || _liffId == 'YOUR_LIFF_ID_HERE';
 
@@ -32,7 +35,7 @@ class LiffService {
 
   static LiffProfile _ensureMockProfile() {
     _mockProfile ??= LiffProfile(
-      userId: 'LIFF_DEV_USER',
+      userId: mockUserId,
       displayName: 'LIFF Development User',
       pictureUrl:
           'https://dummyimage.com/200x200/009688/ffffff.png&text=LINE+DEV',
