@@ -56,7 +56,9 @@ pick_option "Which customer?" \
   "kanchanaburi" \
   "pathumthani" \
   "tessaban_makhamkhu" \
-  "tessaban_raikhing"
+  "tessaban_raikhing" \
+  "tessaban_songpeenong" \
+  "tessaban_sampran"
 CUSTOMER="$PICKED"
 
 # ─── Step 2b: choose deploy channel (production only) ─────────────────────────
@@ -117,6 +119,16 @@ case "${ENV_TIER}:${CUSTOMER}" in
     SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-raikhing"
     ;;
+  production:tessaban_songpeenong)
+    ENV_FILE=".env_tessaban_songpeenong"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_songpeenong.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-songpeenong"
+    ;;
+  production:tessaban_sampran)
+    ENV_FILE=".env_tessaban_sampran"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_sampran.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-sampran"
+    ;;
   # ── staging ─────────────────────────────────────────────────────────────────
   staging:bangkok)
     ENV_FILE=".env.staging"
@@ -163,6 +175,16 @@ case "${ENV_TIER}:${CUSTOMER}" in
     SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-raikhing-staging"
     ;;
+  staging:tessaban_songpeenong)
+    ENV_FILE=".env.staging_tessaban_songpeenong"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_songpeenong.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-songpeenong-staging"
+    ;;
+  staging:tessaban_sampran)
+    ENV_FILE=".env.staging_tessaban_sampran"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_sampran.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-sampran-staging"
+    ;;
   # ── sandbox ─────────────────────────────────────────────────────────────────
   sandbox:bangkok)
     ENV_FILE=".env.sandbox"
@@ -208,6 +230,16 @@ case "${ENV_TIER}:${CUSTOMER}" in
     ENV_FILE=".env.sandbox_tessaban_raikhing"
     SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-raikhing-sandbox"
+    ;;
+  sandbox:tessaban_songpeenong)
+    ENV_FILE=".env.sandbox_tessaban_songpeenong"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_songpeenong.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-songpeenong-sandbox"
+    ;;
+  sandbox:tessaban_sampran)
+    ENV_FILE=".env.sandbox_tessaban_sampran"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_sampran.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-sampran-sandbox"
     ;;
   *)
     error "Unhandled combination: ${ENV_TIER}:${CUSTOMER}"

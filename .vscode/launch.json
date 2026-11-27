@@ -407,5 +407,85 @@
                 "--web-port=6173"
             ],
         },
+        // tessaban_songpeenong
+        {
+            "name": "rodzendai form [chrome][debug][sandbox][tessaban_songpeenong]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env.sandbox_tessaban_songpeenong",
+                "--web-port=6173"
+            ],
+        },
+        {
+            "name": "rodzendai form [chrome][debug][staging][tessaban_songpeenong]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env.staging_tessaban_songpeenong",
+                "--web-port=6173"
+            ],
+        },
+        {
+            "name": "rodzendai form [chrome][debug][prod][tessaban_songpeenong]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env_tessaban_songpeenong",
+                "--web-port=6173"
+            ],
+        },
+        // tessaban_sampran
+        {
+            "name": "rodzendai form [chrome][debug][sandbox][tessaban_sampran]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env.sandbox_tessaban_sampran",
+                "--web-port=6173"
+            ],
+        },
+        {
+            "name": "rodzendai form [chrome][debug][staging][tessaban_sampran]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env.staging_tessaban_sampran",
+                "--web-port=6173"
+            ],
+        },
+        {
+            "name": "rodzendai form [chrome][debug][prod][tessaban_sampran]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env_tessaban_sampran",
+                "--web-port=6173"
+            ],
+        },
     ]
 }

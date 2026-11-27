@@ -22,6 +22,8 @@ migrate_working_dir/
 .env_pathumthani
 .env_tessaban_makhamkhu
 .env_tessaban_raikhing
+.env_tessaban_songpeenong
+.env_tessaban_sampran
 .env.production
 # ครอบคลุมทุก .env.<env> และ .env.<env>_<customer>
 .env.*

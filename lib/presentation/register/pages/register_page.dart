@@ -285,7 +285,9 @@ class _RegisterPageState extends State<RegisterPage> {
                           EnvHelper.customerCode == 'kanchanaburi' ||
                           EnvHelper.customerCode == 'pathumthani' ||
                           EnvHelper.customerCode == 'tessaban_makhamkhu' ||
-                          EnvHelper.customerCode == 'tessaban_raikhing') {
+                          EnvHelper.customerCode == 'tessaban_raikhing' ||
+                          EnvHelper.customerCode == 'tessaban_songpeenong' ||
+                          EnvHelper.customerCode == 'tessaban_sampran') {
                         message = projectName != null
                             ? 'โครงการ: $projectName'
                             : 'ไม่มีข้อมูล';
