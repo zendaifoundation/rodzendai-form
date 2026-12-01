@@ -1,0 +1,10 @@
+flutter_native_splash:
+  image: assets/images/img_partner_x_tessaban_raikhing.png
+
+  color: "#FFFFFF"
+
+  web: true
+  web_image_mode: center
+
+  android: false
+  ios: false

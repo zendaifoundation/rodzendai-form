@@ -146,6 +146,18 @@ class HomePage extends StatelessWidget {
                     context.go('/register-status');
                   },
                 ),
+                // เมนูทดสอบ OCR บัตรประชาชน — ปิดไว้ OCR ใช้งานจริงใน step 1 ของฟอร์มลงทะเบียนแล้ว
+                // เข้าหน้าทดสอบได้ตรงที่ /ocr-test
+                // if (EnvHelper.isDevelopment)
+                //   CardMenuItem(
+                //     imagePath: 'assets/images/img_document.png',
+                //     title: 'TEST OCR',
+                //     description:
+                //         'อัปโหลดบัตรประชาชนเพื่อทดสอบการอ่านข้อมูลด้วย OCR (สำหรับทดสอบ)',
+                //     onTap: () {
+                //       context.go('/ocr-test');
+                //     },
+                //   ),
               ],
             ),
           ),
@@ -214,6 +226,13 @@ class HomePage extends StatelessWidget {
       'pathumthani': 'assets/images/img_partner_x_pathumthani.png',
       'tessaban_makhamkhu':
           'assets/images/img_partner_x_tessaban_makhamkhu.png',
+      'tessaban_raikhing': 'assets/images/img_partner_x_tessaban_raikhing.png',
+      'tessaban_songpeenong':
+          'assets/images/img_partner_x_tessaban_songpeenong.png',
+      'tessaban_sampran':
+          'assets/images/img_partner_x_tessaban_sampran.png',
+      'tessaban_nongtumlueng':
+          'assets/images/img_partner_x_tessaban_nongtumlueng.png',
     };
 
     final partnerLogo = partnerLogos[customerCode];
@@ -273,7 +292,11 @@ class HomePage extends StatelessWidget {
     } else if (customerCode == 'tessaban_angsila') {
       return '🚙 รถบริการสาธารณะ จองล่วงหน้า 3 วันทำการ (24 ชม.)\n🚑 รถพยาบาล จองล่วงหน้า 7 วันทำการ\n\nให้บริการเฉพาะผู้สูงอายุ คนพิการ และผู้มีความลำบากในการเดินทาง';
     } else if (customerCode == 'kanchanaburi' ||
-        customerCode == 'tessaban_makhamkhu') {
+        customerCode == 'tessaban_makhamkhu' ||
+        customerCode == 'tessaban_raikhing' ||
+        customerCode == 'tessaban_songpeenong' ||
+        customerCode == 'tessaban_sampran' ||
+        customerCode == 'tessaban_nongtumlueng') {
       return '🚙 รถบริการสาธารณะ จองล่วงหน้า 3 วันทำการ (24 ชม.)\n🚑 รถพยาบาล จองล่วงหน้า 7 วันทำการ\n\nให้บริการเฉพาะผู้สูงอายุ คนพิการ และผู้มีความลำบากในการเดินทาง';
     } else if (customerCode == 'pathumthani') {
       return '🚙 รถบริการสาธารณะ จองล่วงหน้า 1-3 วันทำการ (24 ชม.)\n🚑 รถพยาบาล จองล่วงหน้า 7 วันทำการ\n\nให้บริการเฉพาะผู้สูงอายุ คนพิการ และผู้มีความลำบากในการเดินทาง';

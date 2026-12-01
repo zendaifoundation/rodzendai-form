@@ -36,6 +36,18 @@ RESET := \033[0m
 #  tessaban_makhamkhu .env_tessaban_makhamkhu              rodzendai-form-tessaban-makhamkhu
 #  tessaban_makhamkhu .env.staging_tessaban_makhamkhu      rodzendai-form-tessaban-makhamkhu-staging
 #  tessaban_makhamkhu .env.sandbox_tessaban_makhamkhu      rodzendai-form-tessaban-makhamkhu-sandbox
+#  tessaban_raikhing  .env_tessaban_raikhing               rodzendai-form-tessaban-raikhing
+#  tessaban_raikhing  .env.staging_tessaban_raikhing       rodzendai-form-tessaban-raikhing-staging
+#  tessaban_raikhing  .env.sandbox_tessaban_raikhing       rodzendai-form-tessaban-raikhing-sandbox
+#  tessaban_songpeenong  .env_tessaban_songpeenong               rodzendai-form-tessaban-songpeenong
+#  tessaban_songpeenong  .env.staging_tessaban_songpeenong       rodzendai-form-tessaban-songpeenong-staging
+#  tessaban_songpeenong  .env.sandbox_tessaban_songpeenong       rodzendai-form-tessaban-songpeenong-sandbox
+#  tessaban_sampran  .env_tessaban_sampran               rodzendai-form-tessaban-sampran
+#  tessaban_sampran  .env.staging_tessaban_sampran       rodzendai-form-tessaban-sampran-staging
+#  tessaban_sampran  .env.sandbox_tessaban_sampran       rodzendai-form-tessaban-sampran-sandbox
+#  tessaban_nongtumlueng  .env_tessaban_nongtumlueng               rodzendai-form-tessaban-nongtumlueng
+#  tessaban_nongtumlueng  .env.staging_tessaban_nongtumlueng       rodzendai-form-tessaban-nongtumlueng-staging
+#  tessaban_nongtumlueng  .env.sandbox_tessaban_nongtumlueng       rodzendai-form-tessaban-nongtumlueng-sandbox
 
 help:
 	@echo ""

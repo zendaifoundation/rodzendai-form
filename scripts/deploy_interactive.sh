@@ -55,7 +55,11 @@ pick_option "Which customer?" \
   "tessaban_saensuk" \
   "kanchanaburi" \
   "pathumthani" \
-  "tessaban_makhamkhu"
+  "tessaban_makhamkhu" \
+  "tessaban_raikhing" \
+  "tessaban_songpeenong" \
+  "tessaban_sampran" \
+  "tessaban_nongtumlueng"
 CUSTOMER="$PICKED"
 
 # ─── Step 2b: choose deploy channel (production only) ─────────────────────────
@@ -111,6 +115,26 @@ case "${ENV_TIER}:${CUSTOMER}" in
     SPLASH_CONFIG="flutter_native_splash_tessaban_makhamkhu.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-makhamkhu"
     ;;
+  production:tessaban_raikhing)
+    ENV_FILE=".env_tessaban_raikhing"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-raikhing"
+    ;;
+  production:tessaban_songpeenong)
+    ENV_FILE=".env_tessaban_songpeenong"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_songpeenong.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-songpeenong"
+    ;;
+  production:tessaban_sampran)
+    ENV_FILE=".env_tessaban_sampran"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_sampran.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-sampran"
+    ;;
+  production:tessaban_nongtumlueng)
+    ENV_FILE=".env_tessaban_nongtumlueng"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_nongtumlueng.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-nongtumlueng"
+    ;;
   # ── staging ─────────────────────────────────────────────────────────────────
   staging:bangkok)
     ENV_FILE=".env.staging"
@@ -151,6 +175,26 @@ case "${ENV_TIER}:${CUSTOMER}" in
     ENV_FILE=".env.staging_tessaban_makhamkhu"
     SPLASH_CONFIG="flutter_native_splash_tessaban_makhamkhu.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-makhamkhu-staging"
+    ;;
+  staging:tessaban_raikhing)
+    ENV_FILE=".env.staging_tessaban_raikhing"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-raikhing-staging"
+    ;;
+  staging:tessaban_songpeenong)
+    ENV_FILE=".env.staging_tessaban_songpeenong"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_songpeenong.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-songpeenong-staging"
+    ;;
+  staging:tessaban_sampran)
+    ENV_FILE=".env.staging_tessaban_sampran"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_sampran.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-sampran-staging"
+    ;;
+  staging:tessaban_nongtumlueng)
+    ENV_FILE=".env.staging_tessaban_nongtumlueng"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_nongtumlueng.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-nongtumlueng-staging"
     ;;
   # ── sandbox ─────────────────────────────────────────────────────────────────
   sandbox:bangkok)
@@ -193,6 +237,26 @@ case "${ENV_TIER}:${CUSTOMER}" in
     SPLASH_CONFIG="flutter_native_splash_tessaban_makhamkhu.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-makhamkhu-sandbox"
     ;;
+  sandbox:tessaban_raikhing)
+    ENV_FILE=".env.sandbox_tessaban_raikhing"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_raikhing.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-raikhing-sandbox"
+    ;;
+  sandbox:tessaban_songpeenong)
+    ENV_FILE=".env.sandbox_tessaban_songpeenong"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_songpeenong.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-songpeenong-sandbox"
+    ;;
+  sandbox:tessaban_sampran)
+    ENV_FILE=".env.sandbox_tessaban_sampran"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_sampran.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-sampran-sandbox"
+    ;;
+  sandbox:tessaban_nongtumlueng)
+    ENV_FILE=".env.sandbox_tessaban_nongtumlueng"
+    SPLASH_CONFIG="flutter_native_splash_tessaban_nongtumlueng.yaml"
+    FIREBASE_SITE="rodzendai-form-tessaban-nongtumlueng-sandbox"
+    ;;
   *)
     error "Unhandled combination: ${ENV_TIER}:${CUSTOMER}"
     ;;
@@ -206,10 +270,17 @@ OG_IMAGE_FILE="og/og-${CUSTOMER}.png"
 [ -f "$SPLASH_CONFIG" ]  || error "Splash config not found: $SPLASH_CONFIG"
 [ -f "web/$OG_IMAGE_FILE" ] || error "OG image not found: web/$OG_IMAGE_FILE"
 
-# LIFF_ID ว่าง/placeholder → LiffService เข้า mock mode (ข้าม LINE login) ห้าม deploy
+# LIFF_ID ว่าง/placeholder → LiffService เข้า mock mode (ข้าม LINE login)
+# อนุญาตให้ deploy ได้ (เช่น LINE OA ยังไม่พร้อม ให้แอดมินเข้าผ่าน web-admin ?token=...)
+# แต่เตือนชัด ๆ เพราะคนที่เปิด URL ตรง ๆ จะเข้าเป็น mock user (LIFF_DEV_USER)
 LIFF_ID_VALUE=$(grep -E '^LIFF_ID=' "$ENV_FILE" | head -1 | cut -d'=' -f2- | sed 's/[[:space:]]*#.*$//' | tr -d '[:space:]')
+LIFF_MISSING=""
 if [[ -z "$LIFF_ID_VALUE" || "$LIFF_ID_VALUE" == "YOUR_LIFF_ID_HERE" ]]; then
-  error "LIFF_ID is empty or placeholder in $ENV_FILE — create the LIFF app first"
+  LIFF_MISSING="1"
+  echo ""
+  warn "LIFF_ID is empty or placeholder in $ENV_FILE"
+  warn "แอปจะทำงานใน mock mode: ไม่มี LINE login — ใช้ได้เฉพาะเข้าจาก web-admin (?token=...)"
+  warn "ใครเปิด URL ตรง ๆ จะเข้าเป็น mock user 'LIFF_DEV_USER' — ใส่ LIFF_ID แล้ว deploy ใหม่เมื่อ LINE OA พร้อม"
 fi
 
 # ─── Step 3: confirm ──────────────────────────────────────────────────────────
@@ -226,6 +297,8 @@ fi
 if [[ "$DEPLOY_CHANNEL" == "preview" ]]; then
   printf "  %-18s ${BOLD}%s${RESET}\n" "LIFF override:" "2007700198-vhYX2Xrj"
   printf "  %-18s ${BOLD}%s${RESET}\n" "Test UI mode:"  "enabled"
+elif [[ -n "$LIFF_MISSING" ]]; then
+  printf "  %-18s ${YELLOW}${BOLD}%s${RESET}\n" "LIFF:" "⚠ ไม่มี LIFF_ID — mock mode (เข้าผ่าน web-admin เท่านั้น)"
 fi
 echo ""
 

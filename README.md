@@ -112,6 +112,42 @@ fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.en
 fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_makhamkhu && firebase deploy --only hosting:rodzendai-form-tessaban-makhamkhu
 ```
 
+```bash ไร่ขิง นครปฐม
+#sandbox
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.sandbox_tessaban_raikhing && firebase deploy --only hosting:rodzendai-form-tessaban-raikhing-sandbox
+#staging
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.staging_tessaban_raikhing && firebase deploy --only hosting:rodzendai-form-tessaban-raikhing-staging
+#production
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_raikhing && firebase deploy --only hosting:rodzendai-form-tessaban-raikhing
+```
+
+```bash สองพี่น้อง สุพรรณบุรี
+#sandbox
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.sandbox_tessaban_songpeenong && firebase deploy --only hosting:rodzendai-form-tessaban-songpeenong-sandbox
+#staging
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.staging_tessaban_songpeenong && firebase deploy --only hosting:rodzendai-form-tessaban-songpeenong-staging
+#production
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_songpeenong && firebase deploy --only hosting:rodzendai-form-tessaban-songpeenong
+```
+
+```bash สามพราน นครปฐม
+#sandbox
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.sandbox_tessaban_sampran && firebase deploy --only hosting:rodzendai-form-tessaban-sampran-sandbox
+#staging
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.staging_tessaban_sampran && firebase deploy --only hosting:rodzendai-form-tessaban-sampran-staging
+#production
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_sampran && firebase deploy --only hosting:rodzendai-form-tessaban-sampran
+```
+
+```bash หนองตำลึง ชลบุรี
+#sandbox
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.sandbox_tessaban_nongtumlueng && firebase deploy --only hosting:rodzendai-form-tessaban-nongtumlueng-sandbox
+#staging
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.staging_tessaban_nongtumlueng && firebase deploy --only hosting:rodzendai-form-tessaban-nongtumlueng-staging
+#production
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_nongtumlueng && firebase deploy --only hosting:rodzendai-form-tessaban-nongtumlueng
+```
+
 ## Customer Configurations
 
 ตารางสรุป customer code และพื้นที่ที่อนุญาต (ตั้งใน `.env_*` แต่ละไฟล์):
@@ -126,6 +162,10 @@ fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.en
 | กาญจนบุรี | `kanchanaburi` |
 | อบจ.ปทุมธานี | `pathumthani` |
 | มะขามคู่ (ระยอง) | `tessaban_makhamkhu` |
+| ไร่ขิง (นครปฐม) | `tessaban_raikhing` |
+| สองพี่น้อง (สุพรรณบุรี) | `tessaban_songpeenong` |
+| สามพราน (นครปฐม) | `tessaban_sampran` |
+| หนองตำลึง (ชลบุรี) | `tessaban_nongtumlueng` |
 
 ### การเช็คพื้นที่ให้บริการ (ALLOWED_*)
 
@@ -329,6 +369,10 @@ This project is private and confidential.
 | กาญจนบุรี | `kanchanaburi` |
 | อบจ.ปทุมธานี | `pathumthani` |
 | มะขามคู่ (ระยอง) | `tessaban_makhamkhu` |
+| ไร่ขิง (นครปฐม) | `tessaban_raikhing` |
+| สองพี่น้อง (สุพรรณบุรี) | `tessaban_songpeenong` |
+| สามพราน (นครปฐม) | `tessaban_sampran` |
+| หนองตำลึง (ชลบุรี) | `tessaban_nongtumlueng` |
 
 
 
@@ -357,6 +401,18 @@ dart run flutter_native_splash:create --path=flutter_native_splash_pathumthani.y
 
 # มะขามคู่ ระยอง
 dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_makhamkhu.yaml
+
+# ไร่ขิง นครปฐม
+dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_raikhing.yaml
+
+# สองพี่น้อง สุพรรณบุรี
+dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_songpeenong.yaml
+
+# สามพราน นครปฐม
+dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_sampran.yaml
+
+# หนองตำลึง ชลบุรี
+dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_nongtumlueng.yaml
 
 # default (ไม่มี partner)
 dart run flutter_native_splash:create

@@ -208,6 +208,10 @@ class _RegisterPageV2State extends State<RegisterPageV2> {
       'kanchanaburi',
       'pathumthani',
       'tessaban_makhamkhu',
+      'tessaban_raikhing',
+      'tessaban_songpeenong',
+      'tessaban_sampran',
+      'tessaban_nongtumlueng',
     };
     if (projectOnlyCustomers.contains(EnvHelper.customerCode)) {
       return projectText;
