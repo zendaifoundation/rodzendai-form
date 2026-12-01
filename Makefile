@@ -45,6 +45,9 @@ RESET := \033[0m
 #  tessaban_sampran  .env_tessaban_sampran               rodzendai-form-tessaban-sampran
 #  tessaban_sampran  .env.staging_tessaban_sampran       rodzendai-form-tessaban-sampran-staging
 #  tessaban_sampran  .env.sandbox_tessaban_sampran       rodzendai-form-tessaban-sampran-sandbox
+#  tessaban_nongtumlueng  .env_tessaban_nongtumlueng               rodzendai-form-tessaban-nongtumlueng
+#  tessaban_nongtumlueng  .env.staging_tessaban_nongtumlueng       rodzendai-form-tessaban-nongtumlueng-staging
+#  tessaban_nongtumlueng  .env.sandbox_tessaban_nongtumlueng       rodzendai-form-tessaban-nongtumlueng-sandbox
 
 help:
 	@echo ""

@@ -231,6 +231,8 @@ class HomePage extends StatelessWidget {
           'assets/images/img_partner_x_tessaban_songpeenong.png',
       'tessaban_sampran':
           'assets/images/img_partner_x_tessaban_sampran.png',
+      'tessaban_nongtumlueng':
+          'assets/images/img_partner_x_tessaban_nongtumlueng.png',
     };
 
     final partnerLogo = partnerLogos[customerCode];
@@ -293,7 +295,8 @@ class HomePage extends StatelessWidget {
         customerCode == 'tessaban_makhamkhu' ||
         customerCode == 'tessaban_raikhing' ||
         customerCode == 'tessaban_songpeenong' ||
-        customerCode == 'tessaban_sampran') {
+        customerCode == 'tessaban_sampran' ||
+        customerCode == 'tessaban_nongtumlueng') {
       return '🚙 รถบริการสาธารณะ จองล่วงหน้า 3 วันทำการ (24 ชม.)\n🚑 รถพยาบาล จองล่วงหน้า 7 วันทำการ\n\nให้บริการเฉพาะผู้สูงอายุ คนพิการ และผู้มีความลำบากในการเดินทาง';
     } else if (customerCode == 'pathumthani') {
       return '🚙 รถบริการสาธารณะ จองล่วงหน้า 1-3 วันทำการ (24 ชม.)\n🚑 รถพยาบาล จองล่วงหน้า 7 วันทำการ\n\nให้บริการเฉพาะผู้สูงอายุ คนพิการ และผู้มีความลำบากในการเดินทาง';

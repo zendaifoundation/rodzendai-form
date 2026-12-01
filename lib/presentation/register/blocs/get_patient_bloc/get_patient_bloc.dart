@@ -73,6 +73,7 @@ class GetPatientBloc extends Bloc<GetPatientEvent, GetPatientState> {
               EnvHelper.customerCode != 'tessaban_raikhing' &&
               EnvHelper.customerCode != 'tessaban_songpeenong' &&
               EnvHelper.customerCode != 'tessaban_sampran' &&
+              EnvHelper.customerCode != 'tessaban_nongtumlueng' &&
               response.data?.projectInfo?.maxUsage != 0) {
             return emit(
               GetPatientFailure(

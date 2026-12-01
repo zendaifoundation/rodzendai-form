@@ -487,5 +487,45 @@
                 "--web-port=6173"
             ],
         },
+        // tessaban_nongtumlueng
+        {
+            "name": "rodzendai form [chrome][debug][sandbox][tessaban_nongtumlueng]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env.sandbox_tessaban_nongtumlueng",
+                "--web-port=6173"
+            ],
+        },
+        {
+            "name": "rodzendai form [chrome][debug][staging][tessaban_nongtumlueng]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env.staging_tessaban_nongtumlueng",
+                "--web-port=6173"
+            ],
+        },
+        {
+            "name": "rodzendai form [chrome][debug][prod][tessaban_nongtumlueng]",
+            "request": "launch",
+            "type": "dart",
+            "flutterMode": "debug",
+            "deviceId": "chrome",
+            "args": [
+                "lib/main.dart",
+                "--dart-define-from-file",
+                ".env_tessaban_nongtumlueng",
+                "--web-port=6173"
+            ],
+        },
     ]
 }

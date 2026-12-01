@@ -139,6 +139,15 @@ fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.en
 fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_sampran && firebase deploy --only hosting:rodzendai-form-tessaban-sampran
 ```
 
+```bash หนองตำลึง ชลบุรี
+#sandbox
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.sandbox_tessaban_nongtumlueng && firebase deploy --only hosting:rodzendai-form-tessaban-nongtumlueng-sandbox
+#staging
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env.staging_tessaban_nongtumlueng && firebase deploy --only hosting:rodzendai-form-tessaban-nongtumlueng-staging
+#production
+fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.env_tessaban_nongtumlueng && firebase deploy --only hosting:rodzendai-form-tessaban-nongtumlueng
+```
+
 ## Customer Configurations
 
 ตารางสรุป customer code และพื้นที่ที่อนุญาต (ตั้งใน `.env_*` แต่ละไฟล์):
@@ -156,6 +165,7 @@ fvm flutter clean && fvm flutter build web --release --dart-define-from-file=.en
 | ไร่ขิง (นครปฐม) | `tessaban_raikhing` |
 | สองพี่น้อง (สุพรรณบุรี) | `tessaban_songpeenong` |
 | สามพราน (นครปฐม) | `tessaban_sampran` |
+| หนองตำลึง (ชลบุรี) | `tessaban_nongtumlueng` |
 
 ### การเช็คพื้นที่ให้บริการ (ALLOWED_*)
 
@@ -362,6 +372,7 @@ This project is private and confidential.
 | ไร่ขิง (นครปฐม) | `tessaban_raikhing` |
 | สองพี่น้อง (สุพรรณบุรี) | `tessaban_songpeenong` |
 | สามพราน (นครปฐม) | `tessaban_sampran` |
+| หนองตำลึง (ชลบุรี) | `tessaban_nongtumlueng` |
 
 
 
@@ -399,6 +410,9 @@ dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_song
 
 # สามพราน นครปฐม
 dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_sampran.yaml
+
+# หนองตำลึง ชลบุรี
+dart run flutter_native_splash:create --path=flutter_native_splash_tessaban_nongtumlueng.yaml
 
 # default (ไม่มี partner)
 dart run flutter_native_splash:create
