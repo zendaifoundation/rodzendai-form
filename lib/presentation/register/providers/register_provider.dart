@@ -991,17 +991,13 @@ class RegisterProvider extends ChangeNotifier {
     // บันทึกเวลาเดิมของแต่ละวัน โดยใช้ key เป็น YYYYMMDD (เช่น 20260320)
     // เพื่อให้ค้นหาได้เร็วแบบ O(1) เมื่อสร้าง list ใหม่
     final existingTimes = <int, TimeOfDay?>{};
-    // เก็บเฉพาะเวลาไปรับที่ผู้ใช้เลือกเอง — ที่เหลือคำนวณใหม่จากเวลานัด
-    final manualPickupTimes = <int, TimeOfDay>{};
+    final existingPickupTimes = <int, TimeOfDay?>{};
     for (final apt in _appointmentsList) {
       final d = apt['date'] as DateTime?;
       if (d != null) {
         final key = d.year * 10000 + d.month * 100 + d.day;
         existingTimes[key] = apt['time'] as TimeOfDay?;
-        final pickup = apt['pickupTime'] as TimeOfDay?;
-        if (apt['pickupTimeManual'] == true && pickup != null) {
-          manualPickupTimes[key] = pickup;
-        }
+        existingPickupTimes[key] = apt['pickupTime'] as TimeOfDay?;
       }
     }
 
@@ -1016,12 +1012,11 @@ class RegisterProvider extends ChangeNotifier {
       final key = date.year * 10000 + date.month * 100 + date.day;
       // 1) เวลาเดิมของวันนั้น → 2) เวลาอ้างอิงจากอันแรก → 3) 08:00
       final time = existingTimes[key] ?? firstTime ?? defaultTime;
-      final manualPickup = manualPickupTimes[key];
       return <String, dynamic>{
         'date': date,
         'time': time,
-        'pickupTime': manualPickup ?? defaultPickupTimeFor(time),
-        'pickupTimeManual': manualPickup != null,
+        // ไม่มีค่าเริ่มต้น — ผู้ใช้เลือกเอง (คงค่าที่เคยเลือกของวันนั้นไว้)
+        'pickupTime': existingPickupTimes[key],
       };
     }).toList();
 
@@ -1031,27 +1026,14 @@ class RegisterProvider extends ChangeNotifier {
   void setAppointmentTime(int index, TimeOfDay time) {
     if (index >= 0 && index < _appointmentsList.length) {
       _appointmentsList[index]['time'] = time;
-      // ยังไม่เคยเลือกเวลาไปรับเอง → เลื่อนตามเวลานัด
-      if (_appointmentsList[index]['pickupTimeManual'] != true) {
-        _appointmentsList[index]['pickupTime'] = defaultPickupTimeFor(time);
-      }
       notifyListeners();
     }
   }
 
-  /// ค่าเริ่มต้นของเวลาที่ให้ไปรับ = เวลาตามหมายนัด − 15 นาที (ไม่ต่ำกว่า 00:00)
-  static TimeOfDay? defaultPickupTimeFor(TimeOfDay? appointmentTime) {
-    if (appointmentTime == null) return null;
-    final minutes = appointmentTime.hour * 60 + appointmentTime.minute - 15;
-    final clamped = minutes < 0 ? 0 : minutes;
-    return TimeOfDay(hour: clamped ~/ 60, minute: clamped % 60);
-  }
-
-  /// เวลาที่ให้รถไปรับ ของวันนัดหมายลำดับ [index] (ผู้ใช้เลือกเอง)
+  /// เวลาที่ให้รถไปรับ ของวันนัดหมายลำดับ [index] — เลือกเวลาใดก็ได้ ไม่ผูกกับเวลานัด
   void setAppointmentPickupTime(int index, TimeOfDay time) {
     if (index >= 0 && index < _appointmentsList.length) {
       _appointmentsList[index]['pickupTime'] = time;
-      _appointmentsList[index]['pickupTimeManual'] = true;
       notifyListeners();
     }
   }

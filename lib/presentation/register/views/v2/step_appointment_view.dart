@@ -11,7 +11,6 @@ import 'package:rodzendai_form/core/utils/time_picker.dart';
 import 'package:rodzendai_form/core/utils/toast_helper.dart';
 import 'package:rodzendai_form/core/utils/validators.dart';
 import 'package:rodzendai_form/models/closed_date_range.dart';
-import 'package:rodzendai_form/models/interfaces/service_type.dart';
 import 'package:rodzendai_form/models/project_model.dart';
 import 'package:rodzendai_form/presentation/register/blocs/hospital_bloc/hospital_bloc.dart';
 import 'package:rodzendai_form/presentation/register/blocs/project_bloc/project_bloc.dart';
@@ -98,10 +97,6 @@ class StepAppointmentView extends StatelessWidget {
             time: provider.appointmentsList[i]['time'] as TimeOfDay?,
             pickupTime:
                 provider.appointmentsList[i]['pickupTime'] as TimeOfDay?,
-            // มีขาไป = รถรับที่บ้านก่อนถึงเวลานัด → เวลาไปรับต้องก่อนเวลานัด
-            // (ขากลับอย่างเดียว รับที่โรงพยาบาลหลังพบแพทย์ จึงไม่บังคับ)
-            pickupMustBeBeforeAppointment:
-                provider.serviceTypeSelected != ServiceType.inbound,
             showDelete: provider.appointmentsList.length > 1,
             onPickDate: pickDates,
             onPickTime: () async {
@@ -232,7 +227,6 @@ class _AppointmentCard extends StatelessWidget {
     required this.date,
     required this.time,
     required this.pickupTime,
-    required this.pickupMustBeBeforeAppointment,
     required this.showDelete,
     required this.onPickDate,
     required this.onPickTime,
@@ -244,7 +238,6 @@ class _AppointmentCard extends StatelessWidget {
   final DateTime? date;
   final TimeOfDay? time;
   final TimeOfDay? pickupTime;
-  final bool pickupMustBeBeforeAppointment;
   final bool showDelete;
   final VoidCallback onPickDate;
   final VoidCallback onPickTime;
@@ -263,13 +256,6 @@ class _AppointmentCard extends StatelessWidget {
     final pickupTimeText = pickupTime == null
         ? null
         : DateHelper.formatTime(pickupTime) as String;
-
-    int toMinutes(TimeOfDay t) => t.hour * 60 + t.minute;
-    final pickupNotBeforeAppointment =
-        pickupMustBeBeforeAppointment &&
-        pickupTime != null &&
-        time != null &&
-        toMinutes(pickupTime!) >= toMinutes(time!);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -329,9 +315,7 @@ class _AppointmentCard extends StatelessWidget {
                 icon: Icons.directions_car_outlined,
                 onTap: onPickPickupTime,
                 requiredMessage: 'กรุณาเลือกเวลาที่ให้ไปรับ',
-                extraError: pickupNotBeforeAppointment
-                    ? 'ต้องก่อนเวลาตามหมายนัด'
-                    : null,
+                highlighted: true,
               ),
             ],
           ),
@@ -350,7 +334,7 @@ class _PickerField extends StatelessWidget {
     required this.icon,
     required this.onTap,
     required this.requiredMessage,
-    this.extraError,
+    this.highlighted = false,
   });
 
   final String label;
@@ -360,11 +344,16 @@ class _PickerField extends StatelessWidget {
   final VoidCallback onTap;
   final String requiredMessage;
 
-  /// ข้อความ error เพิ่มเติมเมื่อมีค่าแล้วแต่ไม่ผ่านเงื่อนไข (null = ผ่าน)
-  final String? extraError;
+  /// เน้นช่องด้วยโทนเขียว ให้เห็นชัดว่าต่างจากช่องอื่น
+  final bool highlighted;
 
   @override
   Widget build(BuildContext context) {
+    OutlineInputBorder highlightBorder(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(RegV2Radius.input),
+      borderSide: BorderSide(color: color, width: 1.5),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 8,
@@ -372,17 +361,40 @@ class _PickerField extends StatelessWidget {
         RegV2FieldLabel(text: label, fontSize: 16),
         TextFormField(
           // key เปลี่ยนตามค่า ให้ initialValue ใหม่มีผล
-          key: ValueKey('$value|$extraError'),
+          key: ValueKey(value),
           initialValue: value ?? '',
           readOnly: true,
           onTap: onTap,
-          style: RegV2Text.body,
+          style: highlighted
+              ? RegV2Text.sectionTitle.copyWith(
+                  fontSize: 16,
+                  color: RegV2Colors.positiveText,
+                )
+              : RegV2Text.body,
+          // ขอบ error ยังใช้สีแดงจากธีม
           decoration: InputDecoration(
             hintText: hintText,
-            suffixIcon: Icon(icon, size: 18),
+            hintStyle: highlighted
+                ? RegV2Text.caption.copyWith(
+                    fontSize: 15,
+                    color: RegV2Colors.positiveText,
+                  )
+                : null,
+            fillColor: highlighted ? RegV2Colors.positiveSoft : null,
+            enabledBorder: highlighted
+                ? highlightBorder(RegV2Colors.positive)
+                : null,
+            focusedBorder: highlighted
+                ? highlightBorder(RegV2Colors.positiveText)
+                : null,
+            suffixIcon: Icon(
+              icon,
+              size: highlighted ? 20 : 18,
+              color: highlighted ? RegV2Colors.positiveText : null,
+            ),
           ),
           validator: (text) =>
-              (text ?? '').trim().isEmpty ? requiredMessage : extraError,
+              (text ?? '').trim().isEmpty ? requiredMessage : null,
         ),
       ],
     );
