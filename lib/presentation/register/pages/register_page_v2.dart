@@ -376,7 +376,13 @@ class _BottomActions extends StatelessWidget {
             date.millisecondsSinceEpoch,
           );
           final timeText = DateHelper.formatTime(time);
-          return timeText == null ? '$dateText' : '$dateText $timeText น.';
+          final pickupText = DateHelper.formatTime(
+            apt['pickupTime'] as TimeOfDay?,
+          );
+          final base = timeText == null
+              ? '$dateText'
+              : '$dateText $timeText น.';
+          return pickupText == null ? base : '$base (รถไปรับ $pickupText น.)';
         })
         .whereType<String>()
         .join('\n');

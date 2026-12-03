@@ -87,7 +87,7 @@ class StepAppointmentView extends StatelessWidget {
         const RegV2SectionHeader(
           icon: Icons.event_outlined,
           title: 'วันและเวลานัดหมาย',
-          subtitle: 'เลือกได้หลายวัน กำหนดเวลาแยกแต่ละวัน',
+          subtitle: 'เลือกได้หลายวัน กำหนดเวลานัดและเวลาให้รถไปรับแยกแต่ละวัน',
         ),
         for (var i = 0; i < provider.appointmentsList.length; i++)
           _AppointmentCard(
@@ -95,12 +95,26 @@ class StepAppointmentView extends StatelessWidget {
             index: i,
             date: provider.appointmentsList[i]['date'] as DateTime?,
             time: provider.appointmentsList[i]['time'] as TimeOfDay?,
+            pickupTime:
+                provider.appointmentsList[i]['pickupTime'] as TimeOfDay?,
             showDelete: provider.appointmentsList.length > 1,
             onPickDate: pickDates,
             onPickTime: () async {
               final selectedTime = await TimePickerHelper.selectTime(context);
               if (selectedTime == null) return;
               provider.setAppointmentTime(i, selectedTime);
+            },
+            onPickPickupTime: () async {
+              final current =
+                  provider.appointmentsList[i]['pickupTime'] as TimeOfDay?;
+              final appointmentTime =
+                  provider.appointmentsList[i]['time'] as TimeOfDay?;
+              final selectedTime = await TimePickerHelper.selectTime(
+                context,
+                initialTime: current ?? appointmentTime,
+              );
+              if (selectedTime == null) return;
+              provider.setAppointmentPickupTime(i, selectedTime);
             },
             onDelete: () => provider.removeAppointment(i),
           ),
@@ -212,18 +226,22 @@ class _AppointmentCard extends StatelessWidget {
     required this.index,
     required this.date,
     required this.time,
+    required this.pickupTime,
     required this.showDelete,
     required this.onPickDate,
     required this.onPickTime,
+    required this.onPickPickupTime,
     required this.onDelete,
   });
 
   final int index;
   final DateTime? date;
   final TimeOfDay? time;
+  final TimeOfDay? pickupTime;
   final bool showDelete;
   final VoidCallback onPickDate;
   final VoidCallback onPickTime;
+  final VoidCallback onPickPickupTime;
   final VoidCallback onDelete;
 
   @override
@@ -235,6 +253,9 @@ class _AppointmentCard extends StatelessWidget {
     final timeText = time == null
         ? null
         : DateHelper.formatTime(time) as String;
+    final pickupTimeText = pickupTime == null
+        ? null
+        : DateHelper.formatTime(pickupTime) as String;
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -287,6 +308,15 @@ class _AppointmentCard extends StatelessWidget {
                 onTap: onPickTime,
                 requiredMessage: 'กรุณาเลือกเวลา',
               ),
+              _PickerField(
+                label: 'เวลาที่ให้ไปรับ',
+                value: pickupTimeText,
+                hintText: 'เลือกเวลา',
+                icon: Icons.directions_car_outlined,
+                onTap: onPickPickupTime,
+                requiredMessage: 'กรุณาเลือกเวลาที่ให้ไปรับ',
+                highlighted: true,
+              ),
             ],
           ),
         ],
@@ -304,6 +334,7 @@ class _PickerField extends StatelessWidget {
     required this.icon,
     required this.onTap,
     required this.requiredMessage,
+    this.highlighted = false,
   });
 
   final String label;
@@ -313,8 +344,16 @@ class _PickerField extends StatelessWidget {
   final VoidCallback onTap;
   final String requiredMessage;
 
+  /// เน้นช่องด้วยโทนเขียว ให้เห็นชัดว่าต่างจากช่องอื่น
+  final bool highlighted;
+
   @override
   Widget build(BuildContext context) {
+    OutlineInputBorder highlightBorder(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(RegV2Radius.input),
+      borderSide: BorderSide(color: color, width: 1.5),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 8,
@@ -326,10 +365,33 @@ class _PickerField extends StatelessWidget {
           initialValue: value ?? '',
           readOnly: true,
           onTap: onTap,
-          style: RegV2Text.body,
+          style: highlighted
+              ? RegV2Text.sectionTitle.copyWith(
+                  fontSize: 16,
+                  color: RegV2Colors.positiveText,
+                )
+              : RegV2Text.body,
+          // ขอบ error ยังใช้สีแดงจากธีม
           decoration: InputDecoration(
             hintText: hintText,
-            suffixIcon: Icon(icon, size: 18),
+            hintStyle: highlighted
+                ? RegV2Text.caption.copyWith(
+                    fontSize: 15,
+                    color: RegV2Colors.positiveText,
+                  )
+                : null,
+            fillColor: highlighted ? RegV2Colors.positiveSoft : null,
+            enabledBorder: highlighted
+                ? highlightBorder(RegV2Colors.positive)
+                : null,
+            focusedBorder: highlighted
+                ? highlightBorder(RegV2Colors.positiveText)
+                : null,
+            suffixIcon: Icon(
+              icon,
+              size: highlighted ? 20 : 18,
+              color: highlighted ? RegV2Colors.positiveText : null,
+            ),
           ),
           validator: (text) =>
               (text ?? '').trim().isEmpty ? requiredMessage : null,

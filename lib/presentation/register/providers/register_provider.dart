@@ -381,6 +381,10 @@ class RegisterProvider extends ChangeNotifier {
               'time': apt['time'] != null
                   ? DateHelper.formatTime(apt['time'])
                   : null,
+              // เวลาที่ให้รถไปรับ (HH:mm) — back-end เก็บที่ appointment_info.requested_pickup_time
+              'pickup_time': DateHelper.formatTime(
+                apt['pickupTime'] as TimeOfDay?,
+              ),
             },
           )
           .toList(),
@@ -987,11 +991,13 @@ class RegisterProvider extends ChangeNotifier {
     // บันทึกเวลาเดิมของแต่ละวัน โดยใช้ key เป็น YYYYMMDD (เช่น 20260320)
     // เพื่อให้ค้นหาได้เร็วแบบ O(1) เมื่อสร้าง list ใหม่
     final existingTimes = <int, TimeOfDay?>{};
+    final existingPickupTimes = <int, TimeOfDay?>{};
     for (final apt in _appointmentsList) {
       final d = apt['date'] as DateTime?;
       if (d != null) {
         final key = d.year * 10000 + d.month * 100 + d.day;
         existingTimes[key] = apt['time'] as TimeOfDay?;
+        existingPickupTimes[key] = apt['pickupTime'] as TimeOfDay?;
       }
     }
 
@@ -1006,7 +1012,12 @@ class RegisterProvider extends ChangeNotifier {
       final key = date.year * 10000 + date.month * 100 + date.day;
       // 1) เวลาเดิมของวันนั้น → 2) เวลาอ้างอิงจากอันแรก → 3) 08:00
       final time = existingTimes[key] ?? firstTime ?? defaultTime;
-      return <String, dynamic>{'date': date, 'time': time};
+      return <String, dynamic>{
+        'date': date,
+        'time': time,
+        // ไม่มีค่าเริ่มต้น — ผู้ใช้เลือกเอง (คงค่าที่เคยเลือกของวันนั้นไว้)
+        'pickupTime': existingPickupTimes[key],
+      };
     }).toList();
 
     notifyListeners();
@@ -1015,6 +1026,14 @@ class RegisterProvider extends ChangeNotifier {
   void setAppointmentTime(int index, TimeOfDay time) {
     if (index >= 0 && index < _appointmentsList.length) {
       _appointmentsList[index]['time'] = time;
+      notifyListeners();
+    }
+  }
+
+  /// เวลาที่ให้รถไปรับ ของวันนัดหมายลำดับ [index] — เลือกเวลาใดก็ได้ ไม่ผูกกับเวลานัด
+  void setAppointmentPickupTime(int index, TimeOfDay time) {
+    if (index >= 0 && index < _appointmentsList.length) {
+      _appointmentsList[index]['pickupTime'] = time;
       notifyListeners();
     }
   }

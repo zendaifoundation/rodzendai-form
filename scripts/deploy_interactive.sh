@@ -46,21 +46,29 @@ pick_option "Which environment?" "production" "staging" "sandbox"
 ENV_TIER="$PICKED"
 
 # ─── Step 2: choose customer ──────────────────────────────────────────────────
-header "Step 2 — Select customer"
-pick_option "Which customer?" \
-  "bangkok" \
-  "samed" \
-  "pattaya" \
-  "tessaban_angsila" \
-  "tessaban_saensuk" \
-  "kanchanaburi" \
-  "pathumthani" \
-  "tessaban_makhamkhu" \
-  "tessaban_raikhing" \
-  "tessaban_songpeenong" \
-  "tessaban_sampran" \
+ALL_CUSTOMERS=(
+  "bangkok"
+  "samed"
+  "pattaya"
+  "tessaban_angsila"
+  "tessaban_saensuk"
+  "kanchanaburi"
+  "pathumthani"
+  "tessaban_makhamkhu"
+  "tessaban_raikhing"
+  "tessaban_songpeenong"
+  "tessaban_sampran"
   "tessaban_nongtumlueng"
-CUSTOMER="$PICKED"
+)
+ALL_LABEL="all (ทุก customer ทีละตัว)"
+
+header "Step 2 — Select customer"
+pick_option "Which customer?" "${ALL_CUSTOMERS[@]}" "$ALL_LABEL"
+if [[ "$PICKED" == "$ALL_LABEL" ]]; then
+  CUSTOMERS=("${ALL_CUSTOMERS[@]}")
+else
+  CUSTOMERS=("$PICKED")
+fi
 
 # ─── Step 2b: choose deploy channel (production only) ─────────────────────────
 DEPLOY_CHANNEL=""
@@ -73,7 +81,10 @@ if [[ "$ENV_TIER" == "production" ]]; then
 fi
 
 # ─── Resolve env file and firebase site ───────────────────────────────────────
-case "${ENV_TIER}:${CUSTOMER}" in
+# Usage: resolve_target <env-tier> <customer>
+# Sets ENV_FILE, SPLASH_CONFIG, FIREBASE_SITE
+resolve_target() {
+case "${1}:${2}" in
   # ── production ──────────────────────────────────────────────────────────────
   production:bangkok)
     ENV_FILE=".env"
@@ -261,46 +272,54 @@ case "${ENV_TIER}:${CUSTOMER}" in
     error "Unhandled combination: ${ENV_TIER}:${CUSTOMER}"
     ;;
 esac
-
-# ─── Resolve per-customer OG image (LINE link preview logo) ──────────────────
-OG_IMAGE_FILE="og/og-${CUSTOMER}.png"
-
-# ─── Validate files exist ─────────────────────────────────────────────────────
-[ -f "$ENV_FILE" ]       || error "Env file not found: $ENV_FILE"
-[ -f "$SPLASH_CONFIG" ]  || error "Splash config not found: $SPLASH_CONFIG"
-[ -f "web/$OG_IMAGE_FILE" ] || error "OG image not found: web/$OG_IMAGE_FILE"
+}
 
 # LIFF_ID ว่าง/placeholder → LiffService เข้า mock mode (ข้าม LINE login)
 # อนุญาตให้ deploy ได้ (เช่น LINE OA ยังไม่พร้อม ให้แอดมินเข้าผ่าน web-admin ?token=...)
 # แต่เตือนชัด ๆ เพราะคนที่เปิด URL ตรง ๆ จะเข้าเป็น mock user (LIFF_DEV_USER)
-LIFF_ID_VALUE=$(grep -E '^LIFF_ID=' "$ENV_FILE" | head -1 | cut -d'=' -f2- | sed 's/[[:space:]]*#.*$//' | tr -d '[:space:]')
-LIFF_MISSING=""
-if [[ -z "$LIFF_ID_VALUE" || "$LIFF_ID_VALUE" == "YOUR_LIFF_ID_HERE" ]]; then
-  LIFF_MISSING="1"
-  echo ""
-  warn "LIFF_ID is empty or placeholder in $ENV_FILE"
-  warn "แอปจะทำงานใน mock mode: ไม่มี LINE login — ใช้ได้เฉพาะเข้าจาก web-admin (?token=...)"
-  warn "ใครเปิด URL ตรง ๆ จะเข้าเป็น mock user 'LIFF_DEV_USER' — ใส่ LIFF_ID แล้ว deploy ใหม่เมื่อ LINE OA พร้อม"
-fi
+liff_missing() {
+  local value
+  value=$(grep -E '^LIFF_ID=' "$1" | head -1 | cut -d'=' -f2- | sed 's/[[:space:]]*#.*$//' | tr -d '[:space:]')
+  [[ -z "$value" || "$value" == "YOUR_LIFF_ID_HERE" ]]
+}
+
+# ─── Validate every target before building anything ──────────────────────────
+LIFF_MISSING_LIST=()
+for c in "${CUSTOMERS[@]}"; do
+  resolve_target "$ENV_TIER" "$c"
+  [ -f "$ENV_FILE" ]               || error "[$c] Env file not found: $ENV_FILE"
+  [ -f "$SPLASH_CONFIG" ]          || error "[$c] Splash config not found: $SPLASH_CONFIG"
+  [ -f "web/og/og-${c}.png" ]      || error "[$c] OG image not found: web/og/og-${c}.png"
+  if liff_missing "$ENV_FILE"; then LIFF_MISSING_LIST+=("$c"); fi
+done
 
 # ─── Step 3: confirm ──────────────────────────────────────────────────────────
 header "Step 3 — Confirm deploy"
 echo ""
-printf "  %-18s ${BOLD}%s${RESET}\n" "Environment:"   "$ENV_TIER"
-printf "  %-18s ${BOLD}%s${RESET}\n" "Customer:"      "$CUSTOMER"
-printf "  %-18s ${BOLD}%s${RESET}\n" "Env file:"      "$ENV_FILE"
-printf "  %-18s ${BOLD}%s${RESET}\n" "Splash config:" "$SPLASH_CONFIG"
-printf "  %-18s ${BOLD}%s${RESET}\n" "Firebase site:" "$FIREBASE_SITE"
+printf "  %-18s ${BOLD}%s${RESET}\n" "Environment:" "$ENV_TIER"
 if [[ -n "$DEPLOY_CHANNEL" ]]; then
-  printf "  %-18s ${BOLD}%s${RESET}\n" "Channel:"       "$DEPLOY_CHANNEL"
+  printf "  %-18s ${BOLD}%s${RESET}\n" "Channel:" "$DEPLOY_CHANNEL"
 fi
 if [[ "$DEPLOY_CHANNEL" == "preview" ]]; then
   printf "  %-18s ${BOLD}%s${RESET}\n" "LIFF override:" "2007700198-vhYX2Xrj"
   printf "  %-18s ${BOLD}%s${RESET}\n" "Test UI mode:"  "enabled"
-elif [[ -n "$LIFF_MISSING" ]]; then
-  printf "  %-18s ${YELLOW}${BOLD}%s${RESET}\n" "LIFF:" "⚠ ไม่มี LIFF_ID — mock mode (เข้าผ่าน web-admin เท่านั้น)"
 fi
 echo ""
+printf "  ${BOLD}%-24s %-42s %s${RESET}\n" "Customer" "Env file" "Firebase site"
+for c in "${CUSTOMERS[@]}"; do
+  resolve_target "$ENV_TIER" "$c"
+  printf "  %-24s %-42s %s\n" "$c" "$ENV_FILE" "$FIREBASE_SITE"
+done
+echo ""
+if [[ "$DEPLOY_CHANNEL" != "preview" && ${#LIFF_MISSING_LIST[@]} -gt 0 ]]; then
+  warn "ไม่มี LIFF_ID → mock mode (ไม่มี LINE login, ใครเปิด URL ตรง ๆ จะเข้าเป็น 'LIFF_DEV_USER'):"
+  for c in "${LIFF_MISSING_LIST[@]}"; do info "  - $c"; done
+  echo ""
+fi
+if (( ${#CUSTOMERS[@]} > 1 )); then
+  warn "จะ build + deploy ${#CUSTOMERS[@]} customer ต่อกันทีละตัว (ใช้เวลานาน) — ถ้าตัวไหนพังจะหยุดทันที"
+  echo ""
+fi
 
 read -rp "  Proceed? [y/N] " confirm
 case "$confirm" in
@@ -328,12 +347,6 @@ case "$bump_confirm" in
     ;;
 esac
 
-info "→ Generating splash from ${SPLASH_CONFIG}"
-dart run flutter_native_splash:create --path="$SPLASH_CONFIG"
-
-info "→ flutter clean"
-fvm flutter clean
-
 # Preview channel uses a dedicated LIFF endpoint (different hosting URL),
 # so override LIFF_ID at build time without touching the .env files.
 PREVIEW_LIFF_ID="2007700198-vhYX2Xrj"
@@ -345,31 +358,70 @@ if [[ "$DEPLOY_CHANNEL" == "preview" ]]; then
   info "→ Preview channel: enabling TEST_UI_MODE=true (test UI without LINE auth)"
 fi
 
-info "→ Building web with ${ENV_FILE}"
-fvm flutter build web --release --dart-define-from-file="$ENV_FILE" "${EXTRA_DEFINES[@]+"${EXTRA_DEFINES[@]}"}"
+# ทุก customer ใช้ web/ และ build/web ร่วมกัน → ต้องทำทีละตัว ห้ามรันขนาน
+DONE=()
+CURRENT=""
+on_exit() {
+  local code=$?
+  if (( ${#CUSTOMERS[@]} > 1 )); then
+    echo ""
+    header "Summary"
+    for c in "${DONE[@]+"${DONE[@]}"}"; do success "$c"; done
+    if (( code != 0 )) && [[ -n "$CURRENT" ]]; then
+      echo -e "${RED}✗ ${CURRENT} — ล้มเหลว (ตัวที่เหลือยังไม่ได้ deploy)${RESET}"
+    fi
+  fi
+}
+trap on_exit EXIT
 
-info "→ Injecting OG meta tags for LINE link preview (${OG_IMAGE_FILE})"
-# Preview channel URLs include a random hash suffix only known after deploy
-# (e.g. https://site--preview-xxxxx.web.app), so og:url/og:image fall back to
-# the main site URL for preview builds — the logo/site name still resolve correctly.
-OG_URL="https://${FIREBASE_SITE}.web.app/"
-OG_IMAGE_URL="https://${FIREBASE_SITE}.web.app/${OG_IMAGE_FILE}"
-sed -i '' \
-  -e "s|__OG_URL__|${OG_URL}|g" \
-  -e "s|__OG_IMAGE__|${OG_IMAGE_URL}|g" \
-  build/web/index.html
-success "OG image: ${OG_IMAGE_URL}"
+deploy_one() {
+  local customer="$1"
+  resolve_target "$ENV_TIER" "$customer"
+  local og_image_file="og/og-${customer}.png"
 
-info "→ Deploying to Firebase hosting: ${FIREBASE_SITE}"
-if [[ -n "$DEPLOY_CHANNEL" ]]; then
-  firebase hosting:channel:deploy "$DEPLOY_CHANNEL" --only "${FIREBASE_SITE}"
-else
-  firebase deploy --only "hosting:${FIREBASE_SITE}"
-fi
+  info "→ Generating splash from ${SPLASH_CONFIG}"
+  dart run flutter_native_splash:create --path="$SPLASH_CONFIG"
 
-echo ""
-if [[ -n "$DEPLOY_CHANNEL" ]]; then
-  success "Deploy complete → https://${FIREBASE_SITE}--${DEPLOY_CHANNEL}-*.web.app"
-else
-  success "Deploy complete → https://${FIREBASE_SITE}.web.app"
-fi
+  info "→ flutter clean"
+  fvm flutter clean
+
+  info "→ Building web with ${ENV_FILE}"
+  fvm flutter build web --release --dart-define-from-file="$ENV_FILE" "${EXTRA_DEFINES[@]+"${EXTRA_DEFINES[@]}"}"
+
+  info "→ Injecting OG meta tags for LINE link preview (${og_image_file})"
+  # Preview channel URLs include a random hash suffix only known after deploy
+  # (e.g. https://site--preview-xxxxx.web.app), so og:url/og:image fall back to
+  # the main site URL for preview builds — the logo/site name still resolve correctly.
+  local og_url="https://${FIREBASE_SITE}.web.app/"
+  local og_image_url="https://${FIREBASE_SITE}.web.app/${og_image_file}"
+  sed -i '' \
+    -e "s|__OG_URL__|${og_url}|g" \
+    -e "s|__OG_IMAGE__|${og_image_url}|g" \
+    build/web/index.html
+  success "OG image: ${og_image_url}"
+
+  info "→ Deploying to Firebase hosting: ${FIREBASE_SITE}"
+  if [[ -n "$DEPLOY_CHANNEL" ]]; then
+    firebase hosting:channel:deploy "$DEPLOY_CHANNEL" --only "${FIREBASE_SITE}"
+  else
+    firebase deploy --only "hosting:${FIREBASE_SITE}"
+  fi
+
+  echo ""
+  if [[ -n "$DEPLOY_CHANNEL" ]]; then
+    success "Deploy complete → https://${FIREBASE_SITE}--${DEPLOY_CHANNEL}-*.web.app"
+  else
+    success "Deploy complete → https://${FIREBASE_SITE}.web.app"
+  fi
+}
+
+TOTAL=${#CUSTOMERS[@]}
+i=0
+for c in "${CUSTOMERS[@]}"; do
+  i=$((i + 1))
+  CURRENT="$c"
+  header "[$i/$TOTAL] $c"
+  deploy_one "$c"
+  DONE+=("$c")
+done
+CURRENT=""

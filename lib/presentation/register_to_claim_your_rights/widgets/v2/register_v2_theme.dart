@@ -29,6 +29,7 @@ abstract final class RegV2Colors {
 
   // Semantic
   static const Color positive = AppColors.success;
+  static const Color positiveText = Color(0xFF0F766E);
   static const Color positiveSoft = Color(0xFFE3F4F1);
   static const Color negative = AppColors.error;
   static const Color negativeSoft = Color(0xFFF8E6E6);
