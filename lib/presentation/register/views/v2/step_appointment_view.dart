@@ -11,6 +11,7 @@ import 'package:rodzendai_form/core/utils/time_picker.dart';
 import 'package:rodzendai_form/core/utils/toast_helper.dart';
 import 'package:rodzendai_form/core/utils/validators.dart';
 import 'package:rodzendai_form/models/closed_date_range.dart';
+import 'package:rodzendai_form/models/interfaces/service_type.dart';
 import 'package:rodzendai_form/models/project_model.dart';
 import 'package:rodzendai_form/presentation/register/blocs/hospital_bloc/hospital_bloc.dart';
 import 'package:rodzendai_form/presentation/register/blocs/project_bloc/project_bloc.dart';
@@ -87,7 +88,7 @@ class StepAppointmentView extends StatelessWidget {
         const RegV2SectionHeader(
           icon: Icons.event_outlined,
           title: 'วันและเวลานัดหมาย',
-          subtitle: 'เลือกได้หลายวัน กำหนดเวลาแยกแต่ละวัน',
+          subtitle: 'เลือกได้หลายวัน กำหนดเวลานัดและเวลาให้รถไปรับแยกแต่ละวัน',
         ),
         for (var i = 0; i < provider.appointmentsList.length; i++)
           _AppointmentCard(
@@ -95,12 +96,30 @@ class StepAppointmentView extends StatelessWidget {
             index: i,
             date: provider.appointmentsList[i]['date'] as DateTime?,
             time: provider.appointmentsList[i]['time'] as TimeOfDay?,
+            pickupTime:
+                provider.appointmentsList[i]['pickupTime'] as TimeOfDay?,
+            // มีขาไป = รถรับที่บ้านก่อนถึงเวลานัด → เวลาไปรับต้องก่อนเวลานัด
+            // (ขากลับอย่างเดียว รับที่โรงพยาบาลหลังพบแพทย์ จึงไม่บังคับ)
+            pickupMustBeBeforeAppointment:
+                provider.serviceTypeSelected != ServiceType.inbound,
             showDelete: provider.appointmentsList.length > 1,
             onPickDate: pickDates,
             onPickTime: () async {
               final selectedTime = await TimePickerHelper.selectTime(context);
               if (selectedTime == null) return;
               provider.setAppointmentTime(i, selectedTime);
+            },
+            onPickPickupTime: () async {
+              final current =
+                  provider.appointmentsList[i]['pickupTime'] as TimeOfDay?;
+              final appointmentTime =
+                  provider.appointmentsList[i]['time'] as TimeOfDay?;
+              final selectedTime = await TimePickerHelper.selectTime(
+                context,
+                initialTime: current ?? appointmentTime,
+              );
+              if (selectedTime == null) return;
+              provider.setAppointmentPickupTime(i, selectedTime);
             },
             onDelete: () => provider.removeAppointment(i),
           ),
@@ -212,18 +231,24 @@ class _AppointmentCard extends StatelessWidget {
     required this.index,
     required this.date,
     required this.time,
+    required this.pickupTime,
+    required this.pickupMustBeBeforeAppointment,
     required this.showDelete,
     required this.onPickDate,
     required this.onPickTime,
+    required this.onPickPickupTime,
     required this.onDelete,
   });
 
   final int index;
   final DateTime? date;
   final TimeOfDay? time;
+  final TimeOfDay? pickupTime;
+  final bool pickupMustBeBeforeAppointment;
   final bool showDelete;
   final VoidCallback onPickDate;
   final VoidCallback onPickTime;
+  final VoidCallback onPickPickupTime;
   final VoidCallback onDelete;
 
   @override
@@ -235,6 +260,16 @@ class _AppointmentCard extends StatelessWidget {
     final timeText = time == null
         ? null
         : DateHelper.formatTime(time) as String;
+    final pickupTimeText = pickupTime == null
+        ? null
+        : DateHelper.formatTime(pickupTime) as String;
+
+    int toMinutes(TimeOfDay t) => t.hour * 60 + t.minute;
+    final pickupNotBeforeAppointment =
+        pickupMustBeBeforeAppointment &&
+        pickupTime != null &&
+        time != null &&
+        toMinutes(pickupTime!) >= toMinutes(time!);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -287,6 +322,17 @@ class _AppointmentCard extends StatelessWidget {
                 onTap: onPickTime,
                 requiredMessage: 'กรุณาเลือกเวลา',
               ),
+              _PickerField(
+                label: 'เวลาที่ให้ไปรับ',
+                value: pickupTimeText,
+                hintText: 'เลือกเวลา',
+                icon: Icons.directions_car_outlined,
+                onTap: onPickPickupTime,
+                requiredMessage: 'กรุณาเลือกเวลาที่ให้ไปรับ',
+                extraError: pickupNotBeforeAppointment
+                    ? 'ต้องก่อนเวลาตามหมายนัด'
+                    : null,
+              ),
             ],
           ),
         ],
@@ -304,6 +350,7 @@ class _PickerField extends StatelessWidget {
     required this.icon,
     required this.onTap,
     required this.requiredMessage,
+    this.extraError,
   });
 
   final String label;
@@ -312,6 +359,9 @@ class _PickerField extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
   final String requiredMessage;
+
+  /// ข้อความ error เพิ่มเติมเมื่อมีค่าแล้วแต่ไม่ผ่านเงื่อนไข (null = ผ่าน)
+  final String? extraError;
 
   @override
   Widget build(BuildContext context) {
@@ -322,7 +372,7 @@ class _PickerField extends StatelessWidget {
         RegV2FieldLabel(text: label, fontSize: 16),
         TextFormField(
           // key เปลี่ยนตามค่า ให้ initialValue ใหม่มีผล
-          key: ValueKey(value),
+          key: ValueKey('$value|$extraError'),
           initialValue: value ?? '',
           readOnly: true,
           onTap: onTap,
@@ -332,7 +382,7 @@ class _PickerField extends StatelessWidget {
             suffixIcon: Icon(icon, size: 18),
           ),
           validator: (text) =>
-              (text ?? '').trim().isEmpty ? requiredMessage : null,
+              (text ?? '').trim().isEmpty ? requiredMessage : extraError,
         ),
       ],
     );
