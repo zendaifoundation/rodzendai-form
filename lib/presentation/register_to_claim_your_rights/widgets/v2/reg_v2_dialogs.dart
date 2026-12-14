@@ -169,45 +169,63 @@ class _RegV2DialogBody extends StatelessWidget {
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 16,
-            children: [
-              Center(
-                child: Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    color: tone.bg,
-                    shape: BoxShape.circle,
+        // เนื้อหา scroll ได้ ส่วนปุ่มปักไว้ด้านล่างเสมอ
+        // เพื่อให้กดยืนยันได้แม้จอเล็กหรือขยายขนาดตัวอักษร
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: Scrollbar(
+                thumbVisibility: true,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 16,
+                    children: [
+                      Center(
+                        child: Container(
+                          width: 64,
+                          height: 64,
+                          decoration: BoxDecoration(
+                            color: tone.bg,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(icon, size: 34, color: tone.fg),
+                        ),
+                      ),
+                      Column(
+                        spacing: 6,
+                        children: [
+                          Text(
+                            title,
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.bold.copyWith(
+                              fontSize: 20,
+                              color: RegV2Colors.text,
+                            ),
+                          ),
+                          Text(
+                            message,
+                            textAlign: TextAlign.center,
+                            style: RegV2Text.muted.copyWith(
+                              fontSize: 15,
+                              height: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (details.isNotEmpty) _DetailList(details),
+                    ],
                   ),
-                  child: Icon(icon, size: 34, color: tone.fg),
                 ),
               ),
-              Column(
-                spacing: 6,
-                children: [
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.bold.copyWith(
-                      fontSize: 20,
-                      color: RegV2Colors.text,
-                    ),
-                  ),
-                  Text(
-                    message,
-                    textAlign: TextAlign.center,
-                    style: RegV2Text.muted.copyWith(fontSize: 15, height: 1.5),
-                  ),
-                ],
-              ),
-              if (details.isNotEmpty) _DetailList(details),
-              const SizedBox(height: 4),
-              Row(
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
+              child: Row(
                 spacing: 12,
                 children: [
                   if (secondaryText != null)
@@ -226,7 +244,10 @@ class _RegV2DialogBody extends StatelessWidget {
                             ),
                           ),
                         ),
-                        child: Text(secondaryText!),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(secondaryText!, maxLines: 1),
+                        ),
                       ),
                     ),
                   Expanded(
@@ -249,8 +270,8 @@ class _RegV2DialogBody extends StatelessWidget {
                   ),
                 ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
