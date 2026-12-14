@@ -392,7 +392,7 @@ class _BottomActions extends StatelessWidget {
       icon: Icons.event_available_rounded,
       title: 'ยืนยันการจองคิวรถ',
       message: 'กรุณาตรวจสอบข้อมูลก่อนยืนยัน',
-      cancelText: 'ตรวจสอบอีกครั้ง',
+      cancelText: 'แก้ไขข้อมูล',
       confirmText: 'ยืนยันจองคิว',
       details: [
         RegV2DialogDetail(

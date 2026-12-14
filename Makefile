@@ -48,6 +48,10 @@ RESET := \033[0m
 #  tessaban_nongtumlueng  .env_tessaban_nongtumlueng               rodzendai-form-tessaban-nongtumlueng
 #  tessaban_nongtumlueng  .env.staging_tessaban_nongtumlueng       rodzendai-form-tessaban-nongtumlueng-staging
 #  tessaban_nongtumlueng  .env.sandbox_tessaban_nongtumlueng       rodzendai-form-tessaban-nongtumlueng-sandbox
+#  loghealth_bophloi    .env_loghealth_bophloi               rodzendai-form-loghealth-bophloi
+#  loghealth_chongdan   .env_loghealth_chongdan              rodzendai-form-loghealth-chongdan
+#  loghealth_lumrang    .env_loghealth_lumrang               rodzendai-form-loghealth-lumrang
+#  loghealth_nongkum    .env_loghealth_nongkum               rodzendai-form-loghealth-nongkum
 
 help:
 	@echo ""

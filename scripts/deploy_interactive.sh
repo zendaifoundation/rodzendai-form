@@ -59,16 +59,63 @@ ALL_CUSTOMERS=(
   "tessaban_songpeenong"
   "tessaban_sampran"
   "tessaban_nongtumlueng"
+  "loghealth_bophloi"
+  "loghealth_chongdan"
+  "loghealth_lumrang"
+  "loghealth_nongkum"
 )
 ALL_LABEL="all (ทุก customer ทีละตัว)"
 
+# เลือกได้หลายตัว: "13,14,15,16" / "13 14" / "13-16" / ผสมกัน "1,13-16"
+pick_customers() {
+  local options=("${ALL_CUSTOMERS[@]}" "$ALL_LABEL")
+  local n=${#options[@]}
+  local i input tokens tok a b k valid
+  local -a picked_idx
+
+  echo -e "\n${BOLD}Which customer? ${RESET}(เลือกหลายตัวได้ เช่น 13,14,15,16 หรือ 13-16)"
+  for i in "${!options[@]}"; do
+    printf "  ${CYAN}%2d)${RESET} %s\n" "$((i+1))" "${options[$i]}"
+  done
+  echo ""
+
+  while true; do
+    read -rp "  Enter number [1-${n}]: " input
+    IFS=', ' read -ra tokens <<< "$input"
+    picked_idx=()
+    valid=1
+    for tok in "${tokens[@]}"; do
+      [[ -z "$tok" ]] && continue
+      if [[ "$tok" =~ ^([0-9]+)-([0-9]+)$ ]]; then
+        a=$((10#${BASH_REMATCH[1]})); b=$((10#${BASH_REMATCH[2]}))
+      elif [[ "$tok" =~ ^[0-9]+$ ]]; then
+        a=$((10#$tok)); b=$a
+      else
+        valid=0; break
+      fi
+      if (( a < 1 || b > n || a > b )); then valid=0; break; fi
+      for ((k=a; k<=b; k++)); do picked_idx+=("$k"); done
+    done
+    if (( valid )) && (( ${#picked_idx[@]} > 0 )); then break; fi
+    warn "Invalid choice, try again."
+  done
+
+  CUSTOMERS=()
+  for k in "${picked_idx[@]}"; do
+    if (( k == n )); then CUSTOMERS=("${ALL_CUSTOMERS[@]}"); return 0; fi
+  done
+  # ตัดตัวซ้ำ คงลำดับตามที่พิมพ์
+  local seen=" " c
+  for k in "${picked_idx[@]}"; do
+    c="${options[$((k-1))]}"
+    [[ "$seen" == *" $c "* ]] && continue
+    seen+="$c "
+    CUSTOMERS+=("$c")
+  done
+}
+
 header "Step 2 — Select customer"
-pick_option "Which customer?" "${ALL_CUSTOMERS[@]}" "$ALL_LABEL"
-if [[ "$PICKED" == "$ALL_LABEL" ]]; then
-  CUSTOMERS=("${ALL_CUSTOMERS[@]}")
-else
-  CUSTOMERS=("$PICKED")
-fi
+pick_customers
 
 # ─── Step 2b: choose deploy channel (production only) ─────────────────────────
 DEPLOY_CHANNEL=""
@@ -145,6 +192,26 @@ case "${1}:${2}" in
     ENV_FILE=".env_tessaban_nongtumlueng"
     SPLASH_CONFIG="flutter_native_splash_tessaban_nongtumlueng.yaml"
     FIREBASE_SITE="rodzendai-form-tessaban-nongtumlueng"
+    ;;
+  production:loghealth_bophloi)
+    ENV_FILE=".env_loghealth_bophloi"
+    SPLASH_CONFIG="flutter_native_splash_loghealth_bophloi.yaml"
+    FIREBASE_SITE="rodzendai-form-loghealth-bophloi"
+    ;;
+  production:loghealth_chongdan)
+    ENV_FILE=".env_loghealth_chongdan"
+    SPLASH_CONFIG="flutter_native_splash_loghealth_chongdan.yaml"
+    FIREBASE_SITE="rodzendai-form-loghealth-chongdan"
+    ;;
+  production:loghealth_lumrang)
+    ENV_FILE=".env_loghealth_lumrang"
+    SPLASH_CONFIG="flutter_native_splash_loghealth_lumrang.yaml"
+    FIREBASE_SITE="rodzendai-form-loghealth-lumrang"
+    ;;
+  production:loghealth_nongkum)
+    ENV_FILE=".env_loghealth_nongkum"
+    SPLASH_CONFIG="flutter_native_splash_loghealth_nongkum.yaml"
+    FIREBASE_SITE="rodzendai-form-loghealth-nongkum"
     ;;
   # ── staging ─────────────────────────────────────────────────────────────────
   staging:bangkok)
