@@ -587,6 +587,7 @@ class RegisterProvider extends ChangeNotifier {
             "dropoff_location": {
               "dropoff_lat_lng": null,
               "dropoff_place": outboundDropoffLocationController.textOrNull,
+              "is_hospital_address": outboundDropoffIsHospitalAddress,
               "province": outboundDropoffProvinceCode,
               "district": outboundDropoffDistrictCode,
               "subdistrict": outboundDropoffSubDistrictCode,
@@ -612,6 +613,7 @@ class RegisterProvider extends ChangeNotifier {
             "dropoff_location": {
               "dropoff_lat_lng": null,
               "dropoff_place": outboundDropoffLocationController.textOrNull,
+              "is_hospital_address": outboundDropoffIsHospitalAddress,
               "province": outboundDropoffProvinceCode,
               "district": outboundDropoffDistrictCode,
               "subdistrict": outboundDropoffSubDistrictCode,
@@ -1152,6 +1154,7 @@ class RegisterProvider extends ChangeNotifier {
 
         // เซ็ต subdistrict สุดท้าย
         _outboundDropoffSubDistrictCode = subDistrictCode;
+        _rememberHospitalDropoff();
         log('Auto-filled Outbound Dropoff with hospital: $hospitalAddress');
         break;
 
@@ -1194,6 +1197,7 @@ class RegisterProvider extends ChangeNotifier {
         // เซ็ต subdistrict สุดท้าย
         _outboundDropoffSubDistrictCode = subDistrictCode;
         _inboundPickupSubDistrictCode = subDistrictCode;
+        _rememberHospitalDropoff();
         log('Auto-filled RoundTrip with hospital: $hospitalAddress');
         break;
 
@@ -1204,6 +1208,40 @@ class RegisterProvider extends ChangeNotifier {
 
     // Notify listeners after all updates
     notifyListeners();
+  }
+
+  /// จุดส่งขาไปตอนที่ระบบเติมที่อยู่โรงพยาบาลให้ — ใช้ตรวจว่าผู้ใช้แก้เองภายหลังหรือไม่
+  ({
+    String? hCode,
+    String place,
+    int? province,
+    int? district,
+    int? subdistrict,
+  })?
+  _hospitalDropoff;
+
+  void _rememberHospitalDropoff() {
+    _hospitalDropoff = (
+      hCode: _selectedHospital?.hCode,
+      place: _outboundDropoffLocationController.text,
+      province: _outboundDropoffProvinceCode,
+      district: _outboundDropoffDistrictCode,
+      subdistrict: _outboundDropoffSubDistrictCode,
+    );
+  }
+
+  /// จุดส่งขาไปยังเป็นที่อยู่โรงพยาบาลที่ระบบเติมให้ (ไม่ได้แก้เอง)
+  /// backend ใช้ตัดสินว่าจองรถอัตโนมัติได้ (`dropoff_location.is_hospital_address`)
+  bool get outboundDropoffIsHospitalAddress {
+    final snap = _hospitalDropoff;
+    return snap != null &&
+        _selectedHospital != null &&
+        snap.hCode == _selectedHospital?.hCode &&
+        snap.place.trim().isNotEmpty &&
+        snap.place == _outboundDropoffLocationController.text &&
+        snap.province == _outboundDropoffProvinceCode &&
+        snap.district == _outboundDropoffDistrictCode &&
+        snap.subdistrict == _outboundDropoffSubDistrictCode;
   }
 
   /// สร้างข้อความที่อยู่โรงพยาบาลจากข้อมูลใน HospitalData
