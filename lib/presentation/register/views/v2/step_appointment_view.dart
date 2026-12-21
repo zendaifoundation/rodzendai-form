@@ -11,6 +11,7 @@ import 'package:rodzendai_form/core/utils/time_picker.dart';
 import 'package:rodzendai_form/core/utils/toast_helper.dart';
 import 'package:rodzendai_form/core/utils/validators.dart';
 import 'package:rodzendai_form/models/closed_date_range.dart';
+import 'package:rodzendai_form/models/interfaces/service_type.dart';
 import 'package:rodzendai_form/models/project_model.dart';
 import 'package:rodzendai_form/presentation/register/blocs/hospital_bloc/hospital_bloc.dart';
 import 'package:rodzendai_form/presentation/register/blocs/project_bloc/project_bloc.dart';
@@ -97,6 +98,7 @@ class StepAppointmentView extends StatelessWidget {
             time: provider.appointmentsList[i]['time'] as TimeOfDay?,
             pickupTime:
                 provider.appointmentsList[i]['pickupTime'] as TimeOfDay?,
+            showPickupTime: provider.serviceTypeSelected != ServiceType.inbound,
             showDelete: provider.appointmentsList.length > 1,
             onPickDate: pickDates,
             onPickTime: () async {
@@ -227,6 +229,7 @@ class _AppointmentCard extends StatelessWidget {
     required this.date,
     required this.time,
     required this.pickupTime,
+    required this.showPickupTime,
     required this.showDelete,
     required this.onPickDate,
     required this.onPickTime,
@@ -238,6 +241,9 @@ class _AppointmentCard extends StatelessWidget {
   final DateTime? date;
   final TimeOfDay? time;
   final TimeOfDay? pickupTime;
+
+  /// ขากลับไม่ต้องระบุเวลาที่ให้ไปรับ
+  final bool showPickupTime;
   final bool showDelete;
   final VoidCallback onPickDate;
   final VoidCallback onPickTime;
@@ -308,15 +314,16 @@ class _AppointmentCard extends StatelessWidget {
                 onTap: onPickTime,
                 requiredMessage: 'กรุณาเลือกเวลา',
               ),
-              _PickerField(
-                label: 'เวลาที่ให้ไปรับ',
-                value: pickupTimeText,
-                hintText: 'เลือกเวลา',
-                icon: Icons.directions_car_outlined,
-                onTap: onPickPickupTime,
-                requiredMessage: 'กรุณาเลือกเวลาที่ให้ไปรับ',
-                highlighted: true,
-              ),
+              if (showPickupTime)
+                _PickerField(
+                  label: 'เวลาที่ให้ไปรับ',
+                  value: pickupTimeText,
+                  hintText: 'เลือกเวลา',
+                  icon: Icons.directions_car_outlined,
+                  onTap: onPickPickupTime,
+                  requiredMessage: 'กรุณาเลือกเวลาที่ให้ไปรับ',
+                  highlighted: true,
+                ),
             ],
           ),
         ],

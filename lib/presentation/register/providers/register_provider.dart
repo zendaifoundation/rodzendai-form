@@ -382,9 +382,10 @@ class RegisterProvider extends ChangeNotifier {
                   ? DateHelper.formatTime(apt['time'])
                   : null,
               // เวลาที่ให้รถไปรับ (HH:mm) — back-end เก็บที่ appointment_info.requested_pickup_time
-              'pickup_time': DateHelper.formatTime(
-                apt['pickupTime'] as TimeOfDay?,
-              ),
+              // ขากลับไม่มีเวลาที่ให้ไปรับ
+              'pickup_time': _serviceTypeSelected == ServiceType.inbound
+                  ? null
+                  : DateHelper.formatTime(apt['pickupTime'] as TimeOfDay?),
             },
           )
           .toList(),

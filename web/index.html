@@ -523,6 +523,42 @@
   
   
   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   <style id="splash-screen-style">
     html {
       height: 100%
@@ -803,6 +839,24 @@
   
   
   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
 
   <script>
@@ -865,6 +919,113 @@
     });
   </script>
 
+  <!--
+    Auto update: ให้ผู้ใช้ (โดยเฉพาะผู้สูงอายุที่ล้างแคชไม่เป็น) ได้เวอร์ชันใหม่ทันทีหลัง deploy
+    - placeholder ใน CURRENT ถูกแทนด้วย build id จริงโดย scripts/stamp_build.sh ตอน deploy
+    - poll build.json ทุก 5 นาที และทุกครั้งที่กลับมาที่หน้าเว็บ
+    - เจอเวอร์ชันใหม่: ถ้าออกจากหน้าเว็บไปนาน ≥ 10 นาทีแล้วกลับมา → รีโหลดให้อัตโนมัติ
+      ไม่งั้นแสดงแถบตัวใหญ่ให้กด (ไม่รีโหลดเองระหว่างกรอกฟอร์ม กันข้อมูลหาย)
+  -->
+  <script>
+    (function () {
+      var CURRENT = '__BUILD_ID__';
+      window.RZ_BUILD_ID = CURRENT;
+      // ยังไม่ถูก stamp (เช่น flutter run บนเครื่อง dev) → ไม่ต้องเช็ค
+      if (CURRENT.charAt(0) === '_') return;
+
+      var CHECK_INTERVAL_MS = 5 * 60 * 1000;
+      var AUTO_RELOAD_AFTER_HIDDEN_MS = 10 * 60 * 1000;
+      var RELOAD_KEY = 'rz_reload_for_build';
+
+      var latest = null;
+      var hiddenAt = 0;
+
+      // ล้าง service worker / cache เก่า (Flutter รุ่นก่อนเคย register ไว้ ทำให้ได้ไฟล์เก่าค้าง)
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (rs) {
+            rs.forEach(function (r) { r.unregister(); });
+          });
+        }
+        if (window.caches && caches.keys) {
+          caches.keys().then(function (keys) {
+            keys.forEach(function (k) { if (k.indexOf('flutter') === 0) caches.delete(k); });
+          });
+        }
+      } catch (e) { }
+
+      function reloadToLatest() {
+        // กันรีโหลดวน: ถ้าเคยรีโหลดเพื่อ build นี้แล้วยังได้ของเก่า (เช่น proxy/in-app browser cache) ให้หยุด
+        try {
+          if (sessionStorage.getItem(RELOAD_KEY) === latest) { showBanner(); return; }
+          sessionStorage.setItem(RELOAD_KEY, latest);
+        } catch (e) { }
+        window.location.reload();
+      }
+
+      var banner = null;
+      function showBanner() {
+        if (banner || !document.body) return;
+        banner = document.createElement('div');
+        banner.setAttribute('role', 'alert');
+        banner.style.cssText = [
+          'position:fixed', 'left:12px', 'right:12px',
+          'bottom:calc(16px + env(safe-area-inset-bottom))',
+          'z-index:2147483647', 'background:#ffffff', 'color:#1f2937',
+          'border:2px solid #2563eb', 'border-radius:16px',
+          'box-shadow:0 8px 24px rgba(0,0,0,.25)', 'padding:16px',
+          'font-family:NotoSans,"Noto Sans Thai",Sarabun,sans-serif',
+          'text-align:center', 'max-width:480px', 'margin:0 auto'
+        ].join(';');
+        banner.innerHTML =
+          '<div style="font-size:20px;font-weight:700;margin-bottom:4px">มีระบบเวอร์ชันใหม่</div>' +
+          '<div style="font-size:17px;margin-bottom:12px">กดปุ่มด้านล่างเพื่ออัปเดตหน้าเว็บ</div>';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'อัปเดตเลย';
+        btn.style.cssText = 'width:100%;min-height:56px;font-size:20px;font-weight:700;' +
+          'color:#fff;background:#2563eb;border:0;border-radius:12px;cursor:pointer;font-family:inherit';
+        btn.addEventListener('click', function () {
+          try { sessionStorage.removeItem(RELOAD_KEY); } catch (e) { }
+          window.location.reload();
+        });
+        banner.appendChild(btn);
+        document.body.appendChild(banner);
+      }
+
+      function onNewBuild(id) {
+        latest = id;
+        showBanner();
+      }
+
+      var checking = false;
+      // autoReload = true: เจอเวอร์ชันใหม่แล้วรีโหลดเลย (ใช้ตอนผู้ใช้เพิ่งกลับมาหลังออกไปนาน)
+      function check(autoReload) {
+        if (checking || !window.fetch) return;
+        checking = true;
+        fetch('build.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.build_id && d.build_id !== CURRENT) {
+              if (autoReload) { latest = d.build_id; reloadToLatest(); }
+              else onNewBuild(d.build_id);
+            }
+          })
+          .catch(function () { })
+          .then(function () { checking = false; });
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { hiddenAt = Date.now(); return; }
+        var awayMs = hiddenAt ? Date.now() - hiddenAt : 0;
+        hiddenAt = 0;
+        check(awayMs >= AUTO_RELOAD_AFTER_HIDDEN_MS);
+      });
+      window.addEventListener('online', function () { check(false); });
+      window.addEventListener('load', function () { setTimeout(function () { check(false); }, 5000); });
+      setInterval(function () { check(false); }, CHECK_INTERVAL_MS);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async=""></script>
 
 
