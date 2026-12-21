@@ -52,4 +52,7 @@ dart run flutter_native_splash:create --path="$SPLASH_CONFIG"
 echo "==> Building web with $ENV_FILE"
 flutter build web --release --dart-define-from-file="$ENV_FILE" "${EXTRA_ARGS[@]}"
 
+echo "==> Stamping build id"
+bash scripts/stamp_build.sh build/web
+
 echo "==> Done. Output: build/web/"

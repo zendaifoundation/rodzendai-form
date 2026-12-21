@@ -69,6 +69,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -87,11 +105,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -154,6 +190,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -172,11 +226,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -239,6 +311,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -257,11 +347,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -324,6 +432,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -342,11 +468,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -409,6 +553,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -427,11 +589,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -494,6 +674,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -512,11 +710,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -538,6 +754,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -556,11 +790,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -597,6 +849,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -615,11 +885,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -641,6 +929,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -659,11 +965,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -726,6 +1050,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -744,11 +1086,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -811,6 +1171,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -829,11 +1207,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -896,6 +1292,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -914,11 +1328,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -981,6 +1413,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -999,11 +1449,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -1025,6 +1493,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -1043,11 +1529,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -1069,6 +1573,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -1087,11 +1609,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -1113,6 +1653,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -1131,11 +1689,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }
@@ -1157,6 +1733,24 @@
             ],
             "headers": [
                 {
+                    "source": "**/*.@(js|mjs|wasm|css|json)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/*.@(png|jpg|jpeg|svg|ico|ttf|otf|woff|woff2)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "public, max-age=86400"
+                        }
+                    ]
+                },
+                {
                     "source": "/index.html",
                     "headers": [
                         {
@@ -1175,11 +1769,29 @@
                     ]
                 },
                 {
-                    "source": "**/*.@(js|wasm|css|png|jpg|svg|ico|json)",
+                    "source": "/build.json",
                     "headers": [
                         {
                             "key": "Cache-Control",
-                            "value": "public, max-age=31536000, immutable"
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "/",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
+                        }
+                    ]
+                },
+                {
+                    "source": "**/!(*.*)",
+                    "headers": [
+                        {
+                            "key": "Cache-Control",
+                            "value": "no-cache, no-store, must-revalidate"
                         }
                     ]
                 }

@@ -455,6 +455,9 @@ deploy_one() {
   info "→ Building web with ${ENV_FILE}"
   fvm flutter build web --release --dart-define-from-file="$ENV_FILE" "${EXTRA_DEFINES[@]+"${EXTRA_DEFINES[@]}"}"
 
+  info "→ Stamping build id (auto update สำหรับผู้ใช้ที่ไม่ล้างแคช)"
+  bash scripts/stamp_build.sh build/web
+
   info "→ Injecting OG meta tags for LINE link preview (${og_image_file})"
   # Preview channel URLs include a random hash suffix only known after deploy
   # (e.g. https://site--preview-xxxxx.web.app), so og:url/og:image fall back to

@@ -49,6 +49,16 @@ A Flutter application for patient transport registration and status checking.
 
 ## Deployment
 
+> ⚠️ **Auto update (ผู้ใช้ได้เวอร์ชันใหม่ทันทีโดยไม่ต้องล้างแคช)** — หลัง `flutter build web` ต้องรัน
+> `bash scripts/stamp_build.sh` ก่อน `firebase deploy` เสมอ (`make deploy` / `scripts/deploy_interactive.sh`
+> และ `scripts/build_web.sh` ทำให้อัตโนมัติแล้ว) ถ้าใช้คำสั่ง manual ด้านล่าง ให้แทรก `&& bash scripts/stamp_build.sh`
+> ระหว่าง build กับ deploy เช่น
+> `fvm flutter build web --release --dart-define-from-file=.env && bash scripts/stamp_build.sh && firebase deploy --only hosting:rodzendai-form`
+>
+> สคริปต์จะเขียน `build/web/build.json` และติด `?v=<build_id>` ให้ `flutter_bootstrap.js` / `main.dart.js`
+> หน้าเว็บ (ดู `web/index.html`) เช็ค `build.json` ทุก 5 นาที และทุกครั้งที่กลับมาที่หน้าเว็บ
+> ถ้าเจอเวอร์ชันใหม่ จะแสดงแถบตัวใหญ่ "อัปเดตเลย" และถ้าผู้ใช้ออกไปนาน ≥ 10 นาทีแล้วกลับมา จะรีโหลดให้อัตโนมัติ
+
 **Deploy to Firebase Hosting (Sandbox):**
 ```bash
 #sandbox
