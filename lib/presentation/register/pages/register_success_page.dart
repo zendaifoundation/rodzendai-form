@@ -21,9 +21,18 @@ class RegisterSuccessPage extends StatelessWidget {
   final String? appointmentDate;
   final List<AppointmentDateModel>? appointmentDates;
 
+  static const _autoBookedMessage =
+      'ระบบได้ทำการจองรถให้คุณแล้ว จะมีเจ้าหน้าที่โทรติดตามการเดินทาง 1 วันก่อนการเดินทาง';
+  static const _waitStaffMessage = 'กรุณารอเจ้าหน้าที่ติดต่อกลับเพื่อจองคิวรถ';
+
   @override
   Widget build(BuildContext context) {
     log('appointmentDates -> ${appointmentDates?.length}');
+    final dates = appointmentDates ?? const <AppointmentDateModel>[];
+    final bookedCount = dates.where((d) => d.isAutoBooked).length;
+    final allBooked = dates.isNotEmpty && bookedCount == dates.length;
+    // บางนัดจองได้ บางนัดไม่ได้ → บอกรายวันใต้วันที่นัดหมาย
+    final mixed = bookedCount > 0 && !allBooked;
     return Scaffold(
       backgroundColor: AppColors.white,
       body: Align(
@@ -63,8 +72,17 @@ class RegisterSuccessPage extends StatelessWidget {
                     thickness: 1,
                   ),
                   Text(
-                    'กรุณารอเจ้าหน้าที่ติดต่อกลับเพื่อจองคิวรถ',
-                    style: AppTextStyles.regular.copyWith(fontSize: 16),
+                    allBooked
+                        ? _autoBookedMessage
+                        : mixed
+                        ? 'ระบบจองรถให้แล้วบางวัน — ดูรายละเอียดแต่ละวันด้านล่าง'
+                        : _waitStaffMessage,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.regular.copyWith(
+                      fontSize: 16,
+                      color: allBooked ? AppColors.primary : null,
+                      fontWeight: allBooked ? FontWeight.bold : null,
+                    ),
                   ),
                   Text(
                     'เลขบัตรประชาชนที่ลงทะเบียน : ${patientIdCard ?? '-'}', //nationalId
@@ -78,9 +96,28 @@ class RegisterSuccessPage extends StatelessWidget {
                         index,
                       ) {
                         final appointment = appointmentDates![index];
-                        return Text(
+                        final dateText = Text(
                           'วันที่นัดหมาย ${(appointmentDates?.length ?? 0) > 1 ? index + 1 : ''} : ${DateHelper.dateTimeThaiFullDefault(appointment.date?.millisecondsSinceEpoch)} เวลา ${appointment.time ?? '-'} น.',
                           style: AppTextStyles.regular.copyWith(fontSize: 16),
+                        );
+                        if (!mixed) return dateText;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 4,
+                          children: [
+                            dateText,
+                            Text(
+                              appointment.isAutoBooked
+                                  ? '✓ $_autoBookedMessage'
+                                  : _waitStaffMessage,
+                              style: AppTextStyles.regular.copyWith(
+                                fontSize: 14,
+                                color: appointment.isAutoBooked
+                                    ? AppColors.success
+                                    : AppColors.secondary,
+                              ),
+                            ),
+                          ],
                         );
                       }),
                     )
